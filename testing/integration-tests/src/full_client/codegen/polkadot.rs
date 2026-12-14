@@ -500,9 +500,9 @@ pub mod api {
                         "dry_run_call",
                         (origin, call, result_xcms_version),
                         [
-                            217u8, 208u8, 149u8, 134u8, 34u8, 5u8, 167u8, 90u8, 247u8, 88u8, 123u8,
-                            215u8, 85u8, 235u8, 39u8, 83u8, 181u8, 149u8, 13u8, 14u8, 225u8, 174u8,
-                            233u8, 237u8, 70u8, 200u8, 101u8, 180u8, 113u8, 76u8, 251u8, 82u8,
+                            60u8, 53u8, 69u8, 22u8, 105u8, 188u8, 101u8, 17u8, 244u8, 37u8, 57u8,
+                            200u8, 38u8, 74u8, 111u8, 200u8, 89u8, 37u8, 152u8, 240u8, 161u8, 87u8,
+                            153u8, 93u8, 145u8, 219u8, 165u8, 98u8, 144u8, 69u8, 203u8, 57u8,
                         ],
                     )
                 }
@@ -520,9 +520,9 @@ pub mod api {
                         "dry_run_xcm",
                         (origin_location, xcm),
                         [
-                            74u8, 155u8, 121u8, 18u8, 119u8, 218u8, 19u8, 177u8, 226u8, 132u8,
-                            121u8, 25u8, 45u8, 55u8, 2u8, 222u8, 190u8, 141u8, 181u8, 207u8, 94u8,
-                            90u8, 148u8, 28u8, 17u8, 124u8, 100u8, 123u8, 89u8, 212u8, 146u8, 40u8,
+                            121u8, 101u8, 107u8, 205u8, 198u8, 64u8, 57u8, 253u8, 199u8, 230u8,
+                            70u8, 130u8, 82u8, 95u8, 209u8, 63u8, 216u8, 253u8, 4u8, 48u8, 56u8,
+                            218u8, 236u8, 173u8, 160u8, 58u8, 86u8, 55u8, 186u8, 54u8, 21u8, 162u8,
                         ],
                     )
                 }
@@ -713,9 +713,10 @@ pub mod api {
                         "apply_extrinsic",
                         (extrinsic,),
                         [
-                            192u8, 184u8, 199u8, 4u8, 85u8, 136u8, 214u8, 205u8, 29u8, 29u8, 98u8,
-                            145u8, 172u8, 92u8, 168u8, 161u8, 150u8, 133u8, 100u8, 243u8, 100u8,
-                            100u8, 118u8, 28u8, 104u8, 82u8, 93u8, 63u8, 79u8, 36u8, 149u8, 144u8,
+                            186u8, 175u8, 17u8, 192u8, 223u8, 239u8, 2u8, 172u8, 100u8, 156u8,
+                            17u8, 180u8, 66u8, 117u8, 219u8, 247u8, 122u8, 82u8, 210u8, 233u8,
+                            15u8, 46u8, 65u8, 14u8, 63u8, 121u8, 145u8, 216u8, 56u8, 46u8, 144u8,
+                            32u8,
                         ],
                     )
                 }
@@ -851,10 +852,10 @@ pub mod api {
                         "validate_transaction",
                         (source, tx, block_hash),
                         [
-                            19u8, 53u8, 170u8, 115u8, 75u8, 121u8, 231u8, 50u8, 199u8, 181u8,
-                            243u8, 170u8, 163u8, 224u8, 213u8, 134u8, 206u8, 207u8, 88u8, 242u8,
-                            80u8, 139u8, 233u8, 87u8, 175u8, 249u8, 178u8, 169u8, 255u8, 171u8,
-                            4u8, 125u8,
+                            3u8, 60u8, 206u8, 62u8, 186u8, 130u8, 243u8, 158u8, 190u8, 201u8, 10u8,
+                            146u8, 59u8, 154u8, 104u8, 107u8, 158u8, 141u8, 39u8, 134u8, 51u8,
+                            151u8, 82u8, 14u8, 116u8, 156u8, 166u8, 200u8, 125u8, 186u8, 101u8,
+                            161u8,
                         ],
                     )
                 }
@@ -1672,6 +1673,50 @@ pub mod api {
                         ],
                     )
                 }
+                #[doc = " The newest `StreamsRoot` the para committed in an included candidate: the head of its"]
+                #[doc = " speculative-messaging provides window. `None` if it never provided or is offboarding or"]
+                #[doc = " offboarded. Receivers fetch and target lifts under it."]
+                #[doc = " During offboarding, `Requires` can still match roots in the window until session cleanup"]
+                #[doc = " clears it."]
+                pub fn newest_included_provides(
+                    &self,
+                    para_id: newest_included_provides::ParaId,
+                ) -> ::subxt::runtime_apis::StaticPayload<
+                    (newest_included_provides::ParaId,),
+                    newest_included_provides::output::Output,
+                > {
+                    ::subxt::runtime_apis::StaticPayload::new_static(
+                        "ParachainHost",
+                        "newest_included_provides",
+                        (para_id,),
+                        [
+                            12u8, 195u8, 118u8, 57u8, 178u8, 202u8, 59u8, 219u8, 62u8, 28u8, 11u8,
+                            83u8, 253u8, 238u8, 67u8, 9u8, 186u8, 99u8, 61u8, 93u8, 86u8, 36u8,
+                            234u8, 31u8, 29u8, 100u8, 192u8, 31u8, 187u8, 158u8, 221u8, 166u8,
+                        ],
+                    )
+                }
+                #[doc = " The roots a receiver's `Requires` can match for this sender, oldest first."]
+                #[doc = " Offboarding clears the window at session cleanup."]
+                pub fn recent_provides(
+                    &self,
+                    para_id: recent_provides::ParaId,
+                ) -> ::subxt::runtime_apis::StaticPayload<
+                    (recent_provides::ParaId,),
+                    recent_provides::output::Output,
+                > {
+                    ::subxt::runtime_apis::StaticPayload::new_static(
+                        "ParachainHost",
+                        "recent_provides",
+                        (para_id,),
+                        [
+                            213u8, 76u8, 0u8, 211u8, 216u8, 130u8, 230u8, 11u8, 248u8, 211u8,
+                            227u8, 244u8, 148u8, 36u8, 52u8, 27u8, 208u8, 244u8, 29u8, 152u8, 76u8,
+                            2u8, 176u8, 221u8, 156u8, 144u8, 100u8, 171u8, 169u8, 80u8, 153u8,
+                            189u8,
+                        ],
+                    )
+                }
             }
             pub mod validators {
                 use super::root_mod;
@@ -2109,6 +2154,28 @@ pub mod api {
                             ::subxt::utils::H256,
                             ::core::primitive::u32,
                         >,
+                    >;
+                }
+            }
+            pub mod newest_included_provides {
+                use super::root_mod;
+                use super::runtime_types;
+                pub type ParaId = runtime_types::polkadot_parachain_primitives::primitives::Id;
+                pub mod output {
+                    use super::runtime_types;
+                    pub type Output = ::core::option::Option<
+                        runtime_types::polkadot_primitives::v9::speculative::StreamsRoot,
+                    >;
+                }
+            }
+            pub mod recent_provides {
+                use super::root_mod;
+                use super::runtime_types;
+                pub type ParaId = runtime_types::polkadot_parachain_primitives::primitives::Id;
+                pub mod output {
+                    use super::runtime_types;
+                    pub type Output = ::subxt::alloc::vec::Vec<
+                        runtime_types::polkadot_primitives::v9::speculative::StreamsRoot,
                     >;
                 }
             }
@@ -3979,9 +4046,9 @@ pub mod api {
             .hash();
         runtime_metadata_hash
             == [
-                146u8, 165u8, 95u8, 148u8, 201u8, 242u8, 74u8, 242u8, 112u8, 102u8, 126u8, 51u8,
-                28u8, 199u8, 79u8, 1u8, 12u8, 18u8, 24u8, 3u8, 219u8, 141u8, 224u8, 24u8, 209u8,
-                233u8, 235u8, 29u8, 16u8, 123u8, 139u8, 72u8,
+                46u8, 16u8, 17u8, 96u8, 186u8, 25u8, 69u8, 11u8, 161u8, 1u8, 47u8, 236u8, 184u8,
+                248u8, 62u8, 230u8, 175u8, 82u8, 164u8, 177u8, 54u8, 197u8, 136u8, 165u8, 35u8,
+                128u8, 106u8, 45u8, 95u8, 16u8, 225u8, 141u8,
             ]
     }
     pub mod system {
@@ -4912,10 +4979,9 @@ pub mod api {
                         "System",
                         "Events",
                         [
-                            232u8, 74u8, 192u8, 3u8, 87u8, 123u8, 172u8, 38u8, 21u8, 129u8, 181u8,
-                            47u8, 123u8, 113u8, 138u8, 82u8, 67u8, 117u8, 233u8, 237u8, 95u8,
-                            206u8, 101u8, 100u8, 1u8, 140u8, 55u8, 109u8, 33u8, 124u8, 127u8,
-                            172u8,
+                            82u8, 70u8, 93u8, 72u8, 121u8, 45u8, 44u8, 82u8, 114u8, 116u8, 202u8,
+                            143u8, 109u8, 15u8, 65u8, 18u8, 36u8, 143u8, 83u8, 215u8, 77u8, 83u8,
+                            52u8, 40u8, 174u8, 153u8, 191u8, 45u8, 162u8, 162u8, 114u8, 44u8,
                         ],
                     )
                 }
@@ -7014,6 +7080,9 @@ pub mod api {
             #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
             #[doc = "Unreserve some balance from a user by force."]
             #[doc = ""]
+            #[doc = "Only acts on the part of the reserved balance that does not back a hold or a named"]
+            #[doc = "reserve."]
+            #[doc = ""]
             #[doc = "Can only be called by ROOT."]
             pub struct ForceUnreserve {
                 pub who: force_unreserve::Who,
@@ -7029,6 +7098,39 @@ pub mod api {
                 const CALL_NAME: &'static str = "force_unreserve";
             }
             impl ::subxt::extrinsics::DecodeAsExtrinsic for ForceUnreserve {
+                fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+                    pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+                }
+            }
+            #[derive(
+                :: subxt :: ext :: scale_decode :: DecodeAsType,
+                :: subxt :: ext :: scale_encode :: EncodeAsType,
+                Debug,
+            )]
+            #[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+            #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+            #[doc = "Unreserve some balance of the named reserve `id` from a user by force."]
+            #[doc = ""]
+            #[doc = "Only acts on that named reserve, and never on the part of the reserved balance that"]
+            #[doc = "backs a hold."]
+            #[doc = ""]
+            #[doc = "Can only be called by ROOT."]
+            pub struct ForceUnreserveNamed {
+                pub id: force_unreserve_named::Id,
+                pub who: force_unreserve_named::Who,
+                pub amount: force_unreserve_named::Amount,
+            }
+            pub mod force_unreserve_named {
+                use super::runtime_types;
+                pub type Id = [::core::primitive::u8; 8usize];
+                pub type Who = ::subxt::utils::MultiAddress<::subxt::utils::AccountId32, ()>;
+                pub type Amount = ::core::primitive::u128;
+            }
+            impl ForceUnreserveNamed {
+                const PALLET_NAME: &'static str = "Balances";
+                const CALL_NAME: &'static str = "force_unreserve_named";
+            }
+            impl ::subxt::extrinsics::DecodeAsExtrinsic for ForceUnreserveNamed {
                 fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
                     pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
                 }
@@ -7269,6 +7371,9 @@ pub mod api {
                     }
                     #[doc = "Unreserve some balance from a user by force."]
                     #[doc = ""]
+                    #[doc = "Only acts on the part of the reserved balance that does not back a hold or a named"]
+                    #[doc = "reserve."]
+                    #[doc = ""]
                     #[doc = "Can only be called by ROOT."]
                     pub fn force_unreserve(
                         &self,
@@ -7285,6 +7390,31 @@ pub mod api {
                                 223u8, 140u8, 120u8, 153u8, 35u8, 165u8, 187u8, 38u8, 157u8, 200u8,
                                 123u8, 199u8, 198u8, 168u8, 208u8, 159u8, 39u8, 134u8, 92u8, 103u8,
                                 84u8, 171u8,
+                            ],
+                        )
+                    }
+                    #[doc = "Unreserve some balance of the named reserve `id` from a user by force."]
+                    #[doc = ""]
+                    #[doc = "Only acts on that named reserve, and never on the part of the reserved balance that"]
+                    #[doc = "backs a hold."]
+                    #[doc = ""]
+                    #[doc = "Can only be called by ROOT."]
+                    pub fn force_unreserve_named(
+                        &self,
+                        id: super::force_unreserve_named::Id,
+                        who: super::force_unreserve_named::Who,
+                        amount: super::force_unreserve_named::Amount,
+                    ) -> ::subxt::transactions::StaticPayload<super::ForceUnreserveNamed>
+                    {
+                        ::subxt::transactions::StaticPayload::new_static(
+                            "Balances",
+                            "force_unreserve_named",
+                            super::ForceUnreserveNamed { id, who, amount },
+                            [
+                                93u8, 166u8, 248u8, 101u8, 83u8, 1u8, 145u8, 9u8, 68u8, 190u8,
+                                150u8, 57u8, 53u8, 41u8, 247u8, 63u8, 253u8, 252u8, 62u8, 211u8,
+                                142u8, 191u8, 247u8, 203u8, 114u8, 254u8, 177u8, 79u8, 11u8, 46u8,
+                                4u8, 137u8,
                             ],
                         )
                     }
@@ -8199,6 +8329,10 @@ pub mod api {
                     )
                 }
                 #[doc = " The total units of outstanding deactivated balance in the system."]
+                #[doc = ""]
+                #[doc = " This is not guaranteed to be less than or equal to [`TotalIssuance`]. Total issuance may be"]
+                #[doc = " reduced independently of this value, including while a reversible imbalance is outstanding."]
+                #[doc = " Active issuance is therefore derived using saturating subtraction."]
                 pub fn inactive_issuance(
                     &self,
                 ) -> ::subxt::storage::StaticAddress<
@@ -8332,10 +8466,10 @@ pub mod api {
                         "Balances",
                         "Freezes",
                         [
-                            41u8, 196u8, 69u8, 26u8, 201u8, 141u8, 252u8, 255u8, 78u8, 216u8,
-                            102u8, 207u8, 133u8, 185u8, 86u8, 18u8, 79u8, 137u8, 132u8, 92u8,
-                            228u8, 237u8, 91u8, 125u8, 25u8, 111u8, 127u8, 212u8, 215u8, 114u8,
-                            219u8, 72u8,
+                            103u8, 248u8, 73u8, 236u8, 239u8, 124u8, 250u8, 210u8, 106u8, 200u8,
+                            122u8, 101u8, 229u8, 47u8, 253u8, 152u8, 20u8, 59u8, 6u8, 172u8, 157u8,
+                            83u8, 244u8, 197u8, 179u8, 15u8, 20u8, 168u8, 227u8, 104u8, 210u8,
+                            76u8,
                         ],
                     )
                 }
@@ -8415,7 +8549,7 @@ pub mod api {
                 }
                 pub type Output = runtime_types::bounded_collections::bounded_vec::BoundedVec<
                     runtime_types::frame_support::traits::tokens::misc::IdAmount<
-                        (),
+                        runtime_types::rococo_runtime::RuntimeFreezeReason,
                         ::core::primitive::u128,
                     >,
                 >;
@@ -8473,21 +8607,6 @@ pub mod api {
                     ::subxt::constants::StaticAddress::new_static(
                         "Balances",
                         "MaxReserves",
-                        [
-                            98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
-                            125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
-                            178u8, 197u8, 113u8, 31u8, 79u8, 200u8, 90u8, 203u8, 100u8, 41u8,
-                            145u8,
-                        ],
-                    )
-                }
-                #[doc = " The maximum number of individual freeze locks that can exist on an account at any time."]
-                pub fn max_freezes(
-                    &self,
-                ) -> ::subxt::constants::StaticAddress<::core::primitive::u32> {
-                    ::subxt::constants::StaticAddress::new_static(
-                        "Balances",
-                        "MaxFreezes",
                         [
                             98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
                             125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
@@ -11342,7 +11461,7 @@ pub mod api {
             #[doc = "- `conviction`: The conviction that will be attached to the delegated votes. When the"]
             #[doc = "  account is undelegated, the funds will be locked for the corresponding period."]
             #[doc = "- `balance`: The amount of the account's balance to be used in delegating. This must not"]
-            #[doc = "  be more than the account's current balance."]
+            #[doc = "  be zero and must not be more than the account's current balance."]
             #[doc = ""]
             #[doc = "Emits `Delegated`."]
             #[doc = ""]
@@ -11585,7 +11704,7 @@ pub mod api {
                     #[doc = "- `conviction`: The conviction that will be attached to the delegated votes. When the"]
                     #[doc = "  account is undelegated, the funds will be locked for the corresponding period."]
                     #[doc = "- `balance`: The amount of the account's balance to be used in delegating. This must not"]
-                    #[doc = "  be more than the account's current balance."]
+                    #[doc = "  be zero and must not be more than the account's current balance."]
                     #[doc = ""]
                     #[doc = "Emits `Delegated`."]
                     #[doc = ""]
@@ -12287,6 +12406,36 @@ pub mod api {
             )]
             #[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
             #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+            #[doc = "Slash the Submission Deposit for a rejected or timed-out referendum."]
+            #[doc = ""]
+            #[doc = "- `origin`: must be `Signed` or `Root`."]
+            #[doc = "- `index`: The index of a rejected or timed-out referendum whose Submission Deposit has"]
+            #[doc = "  not yet been slashed."]
+            #[doc = ""]
+            #[doc = "Emits `DepositSlashed`."]
+            pub struct SlashSubmissionDeposit {
+                pub index: slash_submission_deposit::Index,
+            }
+            pub mod slash_submission_deposit {
+                use super::runtime_types;
+                pub type Index = ::core::primitive::u32;
+            }
+            impl SlashSubmissionDeposit {
+                const PALLET_NAME: &'static str = "Referenda";
+                const CALL_NAME: &'static str = "slash_submission_deposit";
+            }
+            impl ::subxt::extrinsics::DecodeAsExtrinsic for SlashSubmissionDeposit {
+                fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+                    pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+                }
+            }
+            #[derive(
+                :: subxt :: ext :: scale_decode :: DecodeAsType,
+                :: subxt :: ext :: scale_encode :: EncodeAsType,
+                Debug,
+            )]
+            #[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+            #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
             #[doc = "Set or clear metadata of a referendum."]
             #[doc = ""]
             #[doc = "Parameters:"]
@@ -12507,6 +12656,30 @@ pub mod api {
                                 23u8, 85u8, 100u8, 141u8, 126u8, 30u8, 160u8, 61u8, 46u8, 134u8,
                                 98u8, 82u8, 38u8, 211u8, 124u8, 208u8, 222u8, 210u8, 10u8, 155u8,
                                 122u8,
+                            ],
+                        )
+                    }
+                    #[doc = "Slash the Submission Deposit for a rejected or timed-out referendum."]
+                    #[doc = ""]
+                    #[doc = "- `origin`: must be `Signed` or `Root`."]
+                    #[doc = "- `index`: The index of a rejected or timed-out referendum whose Submission Deposit has"]
+                    #[doc = "  not yet been slashed."]
+                    #[doc = ""]
+                    #[doc = "Emits `DepositSlashed`."]
+                    pub fn slash_submission_deposit(
+                        &self,
+                        index: super::slash_submission_deposit::Index,
+                    ) -> ::subxt::transactions::StaticPayload<super::SlashSubmissionDeposit>
+                    {
+                        ::subxt::transactions::StaticPayload::new_static(
+                            "Referenda",
+                            "slash_submission_deposit",
+                            super::SlashSubmissionDeposit { index },
+                            [
+                                20u8, 244u8, 133u8, 131u8, 204u8, 24u8, 52u8, 232u8, 5u8, 51u8,
+                                47u8, 186u8, 4u8, 220u8, 130u8, 52u8, 196u8, 184u8, 119u8, 152u8,
+                                226u8, 192u8, 27u8, 188u8, 173u8, 75u8, 95u8, 139u8, 181u8, 7u8,
+                                239u8, 162u8,
                             ],
                         )
                     }
@@ -14229,6 +14402,36 @@ pub mod api {
             )]
             #[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
             #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+            #[doc = "Slash the Submission Deposit for a rejected or timed-out referendum."]
+            #[doc = ""]
+            #[doc = "- `origin`: must be `Signed` or `Root`."]
+            #[doc = "- `index`: The index of a rejected or timed-out referendum whose Submission Deposit has"]
+            #[doc = "  not yet been slashed."]
+            #[doc = ""]
+            #[doc = "Emits `DepositSlashed`."]
+            pub struct SlashSubmissionDeposit {
+                pub index: slash_submission_deposit::Index,
+            }
+            pub mod slash_submission_deposit {
+                use super::runtime_types;
+                pub type Index = ::core::primitive::u32;
+            }
+            impl SlashSubmissionDeposit {
+                const PALLET_NAME: &'static str = "FellowshipReferenda";
+                const CALL_NAME: &'static str = "slash_submission_deposit";
+            }
+            impl ::subxt::extrinsics::DecodeAsExtrinsic for SlashSubmissionDeposit {
+                fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+                    pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+                }
+            }
+            #[derive(
+                :: subxt :: ext :: scale_decode :: DecodeAsType,
+                :: subxt :: ext :: scale_encode :: EncodeAsType,
+                Debug,
+            )]
+            #[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+            #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
             #[doc = "Set or clear metadata of a referendum."]
             #[doc = ""]
             #[doc = "Parameters:"]
@@ -14449,6 +14652,30 @@ pub mod api {
                                 23u8, 85u8, 100u8, 141u8, 126u8, 30u8, 160u8, 61u8, 46u8, 134u8,
                                 98u8, 82u8, 38u8, 211u8, 124u8, 208u8, 222u8, 210u8, 10u8, 155u8,
                                 122u8,
+                            ],
+                        )
+                    }
+                    #[doc = "Slash the Submission Deposit for a rejected or timed-out referendum."]
+                    #[doc = ""]
+                    #[doc = "- `origin`: must be `Signed` or `Root`."]
+                    #[doc = "- `index`: The index of a rejected or timed-out referendum whose Submission Deposit has"]
+                    #[doc = "  not yet been slashed."]
+                    #[doc = ""]
+                    #[doc = "Emits `DepositSlashed`."]
+                    pub fn slash_submission_deposit(
+                        &self,
+                        index: super::slash_submission_deposit::Index,
+                    ) -> ::subxt::transactions::StaticPayload<super::SlashSubmissionDeposit>
+                    {
+                        ::subxt::transactions::StaticPayload::new_static(
+                            "FellowshipReferenda",
+                            "slash_submission_deposit",
+                            super::SlashSubmissionDeposit { index },
+                            [
+                                20u8, 244u8, 133u8, 131u8, 204u8, 24u8, 52u8, 232u8, 5u8, 51u8,
+                                47u8, 186u8, 4u8, 220u8, 130u8, 52u8, 196u8, 184u8, 119u8, 152u8,
+                                226u8, 192u8, 27u8, 188u8, 173u8, 75u8, 95u8, 139u8, 181u8, 7u8,
+                                239u8, 162u8,
                             ],
                         )
                     }
@@ -15215,6 +15442,10 @@ pub mod api {
             )]
             #[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
             #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+            #[doc = "Remove a call hash from the whitelist."]
+            #[doc = ""]
+            #[doc = "Leaves any live [`DeferredDispatch`] entry in place, so re-whitelisting the hash before"]
+            #[doc = "it expires re-enables relayed execution."]
             pub struct RemoveWhitelistedCall {
                 pub call_hash: remove_whitelisted_call::CallHash,
             }
@@ -15324,6 +15555,10 @@ pub mod api {
                             ],
                         )
                     }
+                    #[doc = "Remove a call hash from the whitelist."]
+                    #[doc = ""]
+                    #[doc = "Leaves any live [`DeferredDispatch`] entry in place, so re-whitelisting the hash before"]
+                    #[doc = "it expires re-enables relayed execution."]
                     pub fn remove_whitelisted_call(
                         &self,
                         call_hash: super::remove_whitelisted_call::CallHash,
@@ -15377,10 +15612,10 @@ pub mod api {
                                 call: ::subxt::alloc::boxed::Box::new(call),
                             },
                             [
-                                72u8, 149u8, 147u8, 178u8, 143u8, 153u8, 120u8, 240u8, 114u8,
-                                223u8, 168u8, 187u8, 98u8, 160u8, 240u8, 182u8, 155u8, 59u8, 146u8,
-                                32u8, 16u8, 181u8, 227u8, 138u8, 230u8, 40u8, 132u8, 63u8, 45u8,
-                                137u8, 246u8, 96u8,
+                                13u8, 3u8, 144u8, 90u8, 121u8, 209u8, 115u8, 223u8, 221u8, 68u8,
+                                105u8, 226u8, 104u8, 122u8, 45u8, 141u8, 159u8, 88u8, 181u8, 237u8,
+                                140u8, 60u8, 35u8, 201u8, 46u8, 202u8, 60u8, 56u8, 179u8, 177u8,
+                                224u8, 101u8,
                             ],
                         )
                     }
@@ -16598,10 +16833,10 @@ pub mod api {
                             "batch",
                             super::Batch { calls },
                             [
-                                206u8, 104u8, 120u8, 204u8, 185u8, 189u8, 139u8, 52u8, 168u8,
-                                221u8, 80u8, 147u8, 117u8, 187u8, 5u8, 0u8, 62u8, 217u8, 5u8,
-                                116u8, 190u8, 54u8, 121u8, 11u8, 221u8, 250u8, 0u8, 50u8, 80u8,
-                                248u8, 171u8, 181u8,
+                                119u8, 153u8, 156u8, 169u8, 130u8, 113u8, 6u8, 207u8, 68u8, 143u8,
+                                144u8, 224u8, 162u8, 155u8, 251u8, 26u8, 169u8, 173u8, 162u8, 84u8,
+                                225u8, 34u8, 97u8, 69u8, 105u8, 175u8, 203u8, 10u8, 177u8, 158u8,
+                                233u8, 0u8,
                             ],
                         )
                     }
@@ -16632,10 +16867,10 @@ pub mod api {
                                 call: ::subxt::alloc::boxed::Box::new(call),
                             },
                             [
-                                100u8, 75u8, 99u8, 124u8, 134u8, 132u8, 90u8, 203u8, 48u8, 55u8,
-                                26u8, 59u8, 186u8, 154u8, 66u8, 99u8, 199u8, 156u8, 5u8, 224u8,
-                                174u8, 241u8, 194u8, 17u8, 76u8, 89u8, 57u8, 226u8, 50u8, 18u8,
-                                182u8, 244u8,
+                                189u8, 155u8, 41u8, 245u8, 42u8, 70u8, 251u8, 189u8, 1u8, 82u8,
+                                214u8, 136u8, 221u8, 140u8, 213u8, 171u8, 150u8, 30u8, 138u8, 40u8,
+                                53u8, 177u8, 199u8, 173u8, 77u8, 95u8, 54u8, 182u8, 211u8, 65u8,
+                                43u8, 170u8,
                             ],
                         )
                     }
@@ -16661,10 +16896,10 @@ pub mod api {
                             "batch_all",
                             super::BatchAll { calls },
                             [
-                                173u8, 244u8, 249u8, 166u8, 194u8, 205u8, 138u8, 157u8, 129u8,
-                                222u8, 186u8, 215u8, 175u8, 5u8, 75u8, 56u8, 144u8, 244u8, 205u8,
-                                160u8, 128u8, 217u8, 101u8, 92u8, 253u8, 198u8, 48u8, 222u8, 212u8,
-                                75u8, 4u8, 216u8,
+                                220u8, 60u8, 204u8, 143u8, 226u8, 182u8, 176u8, 162u8, 6u8, 175u8,
+                                154u8, 226u8, 70u8, 214u8, 144u8, 38u8, 64u8, 15u8, 242u8, 213u8,
+                                248u8, 3u8, 112u8, 7u8, 147u8, 74u8, 130u8, 96u8, 157u8, 28u8,
+                                104u8, 32u8,
                             ],
                         )
                     }
@@ -16688,10 +16923,10 @@ pub mod api {
                                 call: ::subxt::alloc::boxed::Box::new(call),
                             },
                             [
-                                192u8, 160u8, 96u8, 115u8, 21u8, 177u8, 163u8, 162u8, 144u8, 147u8,
-                                223u8, 199u8, 140u8, 147u8, 245u8, 185u8, 1u8, 182u8, 136u8, 243u8,
-                                85u8, 67u8, 66u8, 11u8, 241u8, 30u8, 233u8, 240u8, 55u8, 191u8,
-                                193u8, 178u8,
+                                203u8, 56u8, 24u8, 56u8, 41u8, 88u8, 6u8, 104u8, 94u8, 209u8,
+                                208u8, 36u8, 225u8, 96u8, 57u8, 137u8, 212u8, 116u8, 178u8, 222u8,
+                                27u8, 47u8, 26u8, 58u8, 106u8, 97u8, 237u8, 49u8, 4u8, 91u8, 41u8,
+                                238u8,
                             ],
                         )
                     }
@@ -16718,10 +16953,10 @@ pub mod api {
                             "force_batch",
                             super::ForceBatch { calls },
                             [
-                                113u8, 95u8, 147u8, 221u8, 72u8, 191u8, 77u8, 223u8, 218u8, 114u8,
-                                109u8, 209u8, 224u8, 121u8, 99u8, 212u8, 152u8, 83u8, 82u8, 132u8,
-                                112u8, 212u8, 13u8, 83u8, 230u8, 101u8, 128u8, 2u8, 182u8, 131u8,
-                                198u8, 210u8,
+                                136u8, 149u8, 77u8, 177u8, 85u8, 161u8, 131u8, 182u8, 67u8, 165u8,
+                                243u8, 88u8, 208u8, 12u8, 172u8, 11u8, 118u8, 183u8, 169u8, 149u8,
+                                57u8, 245u8, 162u8, 113u8, 135u8, 26u8, 163u8, 148u8, 247u8, 33u8,
+                                65u8, 201u8,
                             ],
                         )
                     }
@@ -16745,10 +16980,10 @@ pub mod api {
                                 weight,
                             },
                             [
-                                193u8, 29u8, 53u8, 151u8, 53u8, 107u8, 26u8, 87u8, 104u8, 172u8,
-                                195u8, 120u8, 173u8, 162u8, 175u8, 54u8, 57u8, 210u8, 136u8, 11u8,
-                                15u8, 100u8, 78u8, 88u8, 83u8, 145u8, 160u8, 185u8, 148u8, 245u8,
-                                86u8, 203u8,
+                                5u8, 123u8, 28u8, 118u8, 96u8, 27u8, 89u8, 144u8, 138u8, 200u8,
+                                240u8, 123u8, 202u8, 59u8, 3u8, 25u8, 239u8, 134u8, 140u8, 205u8,
+                                123u8, 104u8, 110u8, 129u8, 186u8, 250u8, 8u8, 212u8, 152u8, 118u8,
+                                47u8, 56u8,
                             ],
                         )
                     }
@@ -16788,10 +17023,10 @@ pub mod api {
                                 fallback: ::subxt::alloc::boxed::Box::new(fallback),
                             },
                             [
-                                20u8, 130u8, 227u8, 158u8, 34u8, 31u8, 80u8, 69u8, 64u8, 103u8,
-                                117u8, 174u8, 222u8, 154u8, 79u8, 158u8, 109u8, 101u8, 35u8, 198u8,
-                                216u8, 135u8, 64u8, 94u8, 146u8, 38u8, 186u8, 87u8, 214u8, 75u8,
-                                169u8, 35u8,
+                                202u8, 132u8, 165u8, 238u8, 191u8, 70u8, 133u8, 242u8, 130u8,
+                                181u8, 149u8, 207u8, 88u8, 217u8, 146u8, 62u8, 93u8, 226u8, 181u8,
+                                69u8, 36u8, 217u8, 23u8, 70u8, 106u8, 198u8, 93u8, 228u8, 252u8,
+                                38u8, 83u8, 229u8,
                             ],
                         )
                     }
@@ -16814,10 +17049,10 @@ pub mod api {
                                 call: ::subxt::alloc::boxed::Box::new(call),
                             },
                             [
-                                54u8, 183u8, 245u8, 215u8, 246u8, 66u8, 127u8, 249u8, 45u8, 72u8,
-                                254u8, 128u8, 82u8, 17u8, 13u8, 49u8, 60u8, 207u8, 185u8, 190u8,
-                                236u8, 247u8, 14u8, 119u8, 36u8, 167u8, 252u8, 187u8, 57u8, 121u8,
-                                86u8, 200u8,
+                                87u8, 215u8, 106u8, 51u8, 172u8, 147u8, 188u8, 54u8, 34u8, 232u8,
+                                106u8, 157u8, 105u8, 143u8, 1u8, 231u8, 82u8, 214u8, 66u8, 152u8,
+                                117u8, 88u8, 31u8, 79u8, 64u8, 161u8, 203u8, 120u8, 23u8, 12u8,
+                                43u8, 12u8,
                             ],
                         )
                     }
@@ -22246,10 +22481,10 @@ pub mod api {
                                 call: ::subxt::alloc::boxed::Box::new(call),
                             },
                             [
-                                248u8, 31u8, 79u8, 179u8, 166u8, 134u8, 55u8, 51u8, 168u8, 159u8,
-                                218u8, 239u8, 173u8, 61u8, 109u8, 240u8, 72u8, 100u8, 44u8, 164u8,
-                                125u8, 175u8, 7u8, 199u8, 130u8, 178u8, 123u8, 63u8, 75u8, 143u8,
-                                187u8, 162u8,
+                                124u8, 230u8, 201u8, 92u8, 30u8, 226u8, 235u8, 120u8, 48u8, 47u8,
+                                32u8, 180u8, 7u8, 209u8, 238u8, 228u8, 179u8, 252u8, 169u8, 5u8,
+                                114u8, 208u8, 76u8, 72u8, 17u8, 117u8, 103u8, 17u8, 150u8, 195u8,
+                                186u8, 99u8,
                             ],
                         )
                     }
@@ -23670,7 +23905,8 @@ pub mod api {
             #[doc = "original task's configuration, but will have a lower value for `remaining` than the"]
             #[doc = "original `total_retries`."]
             #[doc = ""]
-            #[doc = "This call **cannot** be used to set a retry configuration for a named task."]
+            #[doc = "This call **cannot** be used to set a retry configuration for a named task; it fails"]
+            #[doc = "with [`Error::Named`]. Use [`Pallet::set_retry_named`] for those."]
             pub struct SetRetry {
                 pub task: set_retry::Task,
                 pub retries: set_retry::Retries,
@@ -23740,6 +23976,10 @@ pub mod api {
             #[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
             #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
             #[doc = "Removes the retry configuration of a task."]
+            #[doc = ""]
+            #[doc = "Unlike [`Pallet::set_retry`], this accepts named tasks too: dropping a retry"]
+            #[doc = "configuration is always safe, and configurations left by older runtimes still need a"]
+            #[doc = "way out. The `RetryCancelled` event therefore carries `id: None` even for a named task."]
             pub struct CancelRetry {
                 pub task: cancel_retry::Task,
             }
@@ -23801,10 +24041,10 @@ pub mod api {
                                 call: ::subxt::alloc::boxed::Box::new(call),
                             },
                             [
-                                36u8, 88u8, 35u8, 173u8, 47u8, 154u8, 230u8, 195u8, 224u8, 126u8,
-                                29u8, 77u8, 17u8, 194u8, 139u8, 185u8, 1u8, 235u8, 104u8, 173u8,
-                                116u8, 225u8, 3u8, 133u8, 149u8, 120u8, 229u8, 22u8, 118u8, 224u8,
-                                82u8, 38u8,
+                                15u8, 150u8, 107u8, 72u8, 7u8, 10u8, 67u8, 22u8, 212u8, 43u8,
+                                212u8, 50u8, 230u8, 87u8, 26u8, 86u8, 37u8, 178u8, 59u8, 150u8,
+                                222u8, 30u8, 86u8, 168u8, 205u8, 79u8, 155u8, 99u8, 73u8, 203u8,
+                                224u8, 85u8,
                             ],
                         )
                     }
@@ -23850,10 +24090,10 @@ pub mod api {
                                 call: ::subxt::alloc::boxed::Box::new(call),
                             },
                             [
-                                229u8, 76u8, 205u8, 131u8, 74u8, 65u8, 19u8, 27u8, 229u8, 2u8,
-                                244u8, 131u8, 55u8, 0u8, 100u8, 196u8, 94u8, 112u8, 134u8, 75u8,
-                                142u8, 130u8, 158u8, 139u8, 92u8, 65u8, 17u8, 240u8, 120u8, 223u8,
-                                245u8, 77u8,
+                                178u8, 231u8, 2u8, 208u8, 105u8, 44u8, 230u8, 0u8, 141u8, 111u8,
+                                160u8, 235u8, 196u8, 240u8, 230u8, 186u8, 122u8, 40u8, 236u8,
+                                117u8, 213u8, 209u8, 0u8, 37u8, 128u8, 115u8, 186u8, 89u8, 11u8,
+                                47u8, 216u8, 121u8,
                             ],
                         )
                     }
@@ -23894,10 +24134,9 @@ pub mod api {
                                 call: ::subxt::alloc::boxed::Box::new(call),
                             },
                             [
-                                236u8, 166u8, 144u8, 58u8, 60u8, 31u8, 10u8, 167u8, 35u8, 108u8,
-                                123u8, 206u8, 153u8, 195u8, 48u8, 140u8, 96u8, 223u8, 135u8, 88u8,
-                                226u8, 122u8, 233u8, 73u8, 155u8, 188u8, 162u8, 124u8, 195u8,
-                                175u8, 13u8, 150u8,
+                                189u8, 2u8, 5u8, 58u8, 37u8, 106u8, 37u8, 58u8, 0u8, 250u8, 139u8,
+                                91u8, 43u8, 20u8, 182u8, 237u8, 56u8, 73u8, 119u8, 74u8, 129u8,
+                                154u8, 165u8, 110u8, 9u8, 6u8, 123u8, 225u8, 64u8, 90u8, 25u8, 4u8,
                             ],
                         )
                     }
@@ -23922,10 +24161,10 @@ pub mod api {
                                 call: ::subxt::alloc::boxed::Box::new(call),
                             },
                             [
-                                93u8, 33u8, 179u8, 201u8, 143u8, 228u8, 97u8, 58u8, 149u8, 161u8,
-                                160u8, 75u8, 96u8, 45u8, 22u8, 104u8, 235u8, 252u8, 95u8, 174u8,
-                                68u8, 79u8, 162u8, 138u8, 171u8, 8u8, 18u8, 115u8, 163u8, 165u8,
-                                174u8, 64u8,
+                                69u8, 139u8, 83u8, 20u8, 141u8, 2u8, 77u8, 171u8, 66u8, 41u8, 66u8,
+                                64u8, 80u8, 38u8, 172u8, 73u8, 191u8, 92u8, 67u8, 65u8, 216u8,
+                                129u8, 29u8, 226u8, 17u8, 253u8, 111u8, 165u8, 183u8, 91u8, 51u8,
+                                171u8,
                             ],
                         )
                     }
@@ -23942,7 +24181,8 @@ pub mod api {
                     #[doc = "original task's configuration, but will have a lower value for `remaining` than the"]
                     #[doc = "original `total_retries`."]
                     #[doc = ""]
-                    #[doc = "This call **cannot** be used to set a retry configuration for a named task."]
+                    #[doc = "This call **cannot** be used to set a retry configuration for a named task; it fails"]
+                    #[doc = "with [`Error::Named`]. Use [`Pallet::set_retry_named`] for those."]
                     pub fn set_retry(
                         &self,
                         task: super::set_retry::Task,
@@ -24003,6 +24243,10 @@ pub mod api {
                         )
                     }
                     #[doc = "Removes the retry configuration of a task."]
+                    #[doc = ""]
+                    #[doc = "Unlike [`Pallet::set_retry`], this accepts named tasks too: dropping a retry"]
+                    #[doc = "configuration is always safe, and configurations left by older runtimes still need a"]
+                    #[doc = "way out. The `RetryCancelled` event therefore carries `id: None` even for a named task."]
                     pub fn cancel_retry(
                         &self,
                         task: super::cancel_retry::Task,
@@ -24923,10 +25167,10 @@ pub mod api {
                                 call: ::subxt::alloc::boxed::Box::new(call),
                             },
                             [
-                                100u8, 22u8, 220u8, 164u8, 129u8, 58u8, 19u8, 253u8, 227u8, 136u8,
-                                105u8, 51u8, 27u8, 227u8, 228u8, 126u8, 7u8, 249u8, 107u8, 185u8,
-                                66u8, 163u8, 96u8, 196u8, 133u8, 124u8, 247u8, 60u8, 87u8, 145u8,
-                                206u8, 73u8,
+                                242u8, 229u8, 168u8, 24u8, 33u8, 123u8, 61u8, 110u8, 240u8, 224u8,
+                                211u8, 123u8, 40u8, 251u8, 144u8, 95u8, 25u8, 190u8, 74u8, 69u8,
+                                235u8, 160u8, 187u8, 143u8, 85u8, 65u8, 214u8, 142u8, 179u8, 77u8,
+                                115u8, 240u8,
                             ],
                         )
                     }
@@ -25216,10 +25460,10 @@ pub mod api {
                                 call: ::subxt::alloc::boxed::Box::new(call),
                             },
                             [
-                                31u8, 207u8, 252u8, 54u8, 42u8, 254u8, 150u8, 8u8, 247u8, 163u8,
-                                49u8, 252u8, 18u8, 88u8, 140u8, 10u8, 33u8, 228u8, 96u8, 211u8,
-                                201u8, 66u8, 180u8, 52u8, 142u8, 198u8, 67u8, 236u8, 89u8, 26u8,
-                                239u8, 88u8,
+                                155u8, 67u8, 179u8, 201u8, 184u8, 196u8, 103u8, 138u8, 26u8, 192u8,
+                                153u8, 129u8, 132u8, 113u8, 227u8, 193u8, 228u8, 74u8, 239u8,
+                                195u8, 167u8, 140u8, 186u8, 153u8, 24u8, 35u8, 48u8, 47u8, 35u8,
+                                110u8, 226u8, 212u8,
                             ],
                         )
                     }
@@ -25962,10 +26206,10 @@ pub mod api {
                                 call: ::subxt::alloc::boxed::Box::new(call),
                             },
                             [
-                                196u8, 113u8, 224u8, 217u8, 166u8, 90u8, 103u8, 185u8, 114u8, 80u8,
-                                107u8, 10u8, 93u8, 167u8, 86u8, 83u8, 80u8, 66u8, 215u8, 64u8,
-                                248u8, 235u8, 124u8, 71u8, 86u8, 48u8, 89u8, 106u8, 162u8, 80u8,
-                                3u8, 203u8,
+                                73u8, 204u8, 48u8, 126u8, 237u8, 236u8, 49u8, 18u8, 15u8, 83u8,
+                                245u8, 152u8, 63u8, 26u8, 248u8, 172u8, 17u8, 161u8, 227u8, 111u8,
+                                109u8, 37u8, 189u8, 84u8, 198u8, 214u8, 54u8, 18u8, 61u8, 166u8,
+                                41u8, 148u8,
                             ],
                         )
                     }
@@ -26030,10 +26274,10 @@ pub mod api {
                                 max_weight,
                             },
                             [
-                                82u8, 73u8, 105u8, 150u8, 226u8, 119u8, 32u8, 159u8, 34u8, 28u8,
-                                100u8, 20u8, 22u8, 59u8, 226u8, 82u8, 17u8, 35u8, 63u8, 11u8, 18u8,
-                                54u8, 56u8, 99u8, 180u8, 34u8, 36u8, 120u8, 208u8, 169u8, 18u8,
-                                90u8,
+                                165u8, 162u8, 123u8, 169u8, 29u8, 97u8, 210u8, 227u8, 9u8, 85u8,
+                                68u8, 39u8, 206u8, 98u8, 98u8, 214u8, 20u8, 31u8, 201u8, 211u8,
+                                116u8, 254u8, 165u8, 106u8, 131u8, 230u8, 151u8, 16u8, 239u8,
+                                104u8, 163u8, 58u8,
                             ],
                         )
                     }
@@ -29339,25 +29583,6 @@ pub mod api {
             use super::runtime_types;
             pub struct StorageApi;
             impl StorageApi {
-                #[doc = " DEPRECATED: Replaced with `ParentTotalChildBounties` storage item keeping dedicated counts"]
-                #[doc = " for each parent bounty. Number of total child bounties. Will be removed in May 2025."]
-                pub fn child_bounty_count(
-                    &self,
-                ) -> ::subxt::storage::StaticAddress<
-                    (),
-                    child_bounty_count::Output,
-                    ::subxt::utils::Yes,
-                > {
-                    ::subxt::storage::StaticAddress::new_static(
-                        "ChildBounties",
-                        "ChildBountyCount",
-                        [
-                            125u8, 210u8, 39u8, 252u8, 135u8, 219u8, 252u8, 0u8, 13u8, 47u8, 10u8,
-                            8u8, 114u8, 135u8, 75u8, 126u8, 219u8, 142u8, 140u8, 47u8, 18u8, 116u8,
-                            219u8, 249u8, 84u8, 92u8, 50u8, 114u8, 89u8, 85u8, 22u8, 201u8,
-                        ],
-                    )
-                }
                 #[doc = " Number of active child bounties per parent bounty."]
                 #[doc = " Map of parent bounty index to number of child bounties."]
                 pub fn parent_child_bounties(
@@ -29440,7 +29665,7 @@ pub mod api {
                 }
                 #[doc = " The mapping of the child bounty ids from storage version `V0` to the new `V1` version."]
                 #[doc = ""]
-                #[doc = " The `V0` ids based on total child bounty count [`ChildBountyCount`]`. The `V1` version ids"]
+                #[doc = " The `V0` ids were based on a single total child-bounty count. The `V1` version ids are"]
                 #[doc = " based on the child bounty count per parent bounty [`ParentTotalChildBounties`]."]
                 #[doc = " The item intended solely for client convenience and not used in the pallet's core logic."]
                 pub fn v0_to_v1_child_bounty_ids(
@@ -29479,14 +29704,6 @@ pub mod api {
                         ],
                     )
                 }
-            }
-            pub mod child_bounty_count {
-                use super::root_mod;
-                use super::runtime_types;
-                pub mod input {
-                    use super::runtime_types;
-                }
-                pub type Output = ::core::primitive::u32;
             }
             pub mod parent_child_bounties {
                 use super::root_mod;
@@ -30632,6 +30849,9 @@ pub mod api {
             #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
             #[doc = "Unreserve some balance from a user by force."]
             #[doc = ""]
+            #[doc = "Only acts on the part of the reserved balance that does not back a hold or a named"]
+            #[doc = "reserve."]
+            #[doc = ""]
             #[doc = "Can only be called by ROOT."]
             pub struct ForceUnreserve {
                 pub who: force_unreserve::Who,
@@ -30647,6 +30867,39 @@ pub mod api {
                 const CALL_NAME: &'static str = "force_unreserve";
             }
             impl ::subxt::extrinsics::DecodeAsExtrinsic for ForceUnreserve {
+                fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+                    pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+                }
+            }
+            #[derive(
+                :: subxt :: ext :: scale_decode :: DecodeAsType,
+                :: subxt :: ext :: scale_encode :: EncodeAsType,
+                Debug,
+            )]
+            #[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+            #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+            #[doc = "Unreserve some balance of the named reserve `id` from a user by force."]
+            #[doc = ""]
+            #[doc = "Only acts on that named reserve, and never on the part of the reserved balance that"]
+            #[doc = "backs a hold."]
+            #[doc = ""]
+            #[doc = "Can only be called by ROOT."]
+            pub struct ForceUnreserveNamed {
+                pub id: force_unreserve_named::Id,
+                pub who: force_unreserve_named::Who,
+                pub amount: force_unreserve_named::Amount,
+            }
+            pub mod force_unreserve_named {
+                use super::runtime_types;
+                pub type Id = [::core::primitive::u8; 8usize];
+                pub type Who = ::subxt::utils::MultiAddress<::subxt::utils::AccountId32, ()>;
+                pub type Amount = ::core::primitive::u128;
+            }
+            impl ForceUnreserveNamed {
+                const PALLET_NAME: &'static str = "NisCounterpartBalances";
+                const CALL_NAME: &'static str = "force_unreserve_named";
+            }
+            impl ::subxt::extrinsics::DecodeAsExtrinsic for ForceUnreserveNamed {
                 fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
                     pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
                 }
@@ -30887,6 +31140,9 @@ pub mod api {
                     }
                     #[doc = "Unreserve some balance from a user by force."]
                     #[doc = ""]
+                    #[doc = "Only acts on the part of the reserved balance that does not back a hold or a named"]
+                    #[doc = "reserve."]
+                    #[doc = ""]
                     #[doc = "Can only be called by ROOT."]
                     pub fn force_unreserve(
                         &self,
@@ -30903,6 +31159,31 @@ pub mod api {
                                 223u8, 140u8, 120u8, 153u8, 35u8, 165u8, 187u8, 38u8, 157u8, 200u8,
                                 123u8, 199u8, 198u8, 168u8, 208u8, 159u8, 39u8, 134u8, 92u8, 103u8,
                                 84u8, 171u8,
+                            ],
+                        )
+                    }
+                    #[doc = "Unreserve some balance of the named reserve `id` from a user by force."]
+                    #[doc = ""]
+                    #[doc = "Only acts on that named reserve, and never on the part of the reserved balance that"]
+                    #[doc = "backs a hold."]
+                    #[doc = ""]
+                    #[doc = "Can only be called by ROOT."]
+                    pub fn force_unreserve_named(
+                        &self,
+                        id: super::force_unreserve_named::Id,
+                        who: super::force_unreserve_named::Who,
+                        amount: super::force_unreserve_named::Amount,
+                    ) -> ::subxt::transactions::StaticPayload<super::ForceUnreserveNamed>
+                    {
+                        ::subxt::transactions::StaticPayload::new_static(
+                            "NisCounterpartBalances",
+                            "force_unreserve_named",
+                            super::ForceUnreserveNamed { id, who, amount },
+                            [
+                                93u8, 166u8, 248u8, 101u8, 83u8, 1u8, 145u8, 9u8, 68u8, 190u8,
+                                150u8, 57u8, 53u8, 41u8, 247u8, 63u8, 253u8, 252u8, 62u8, 211u8,
+                                142u8, 191u8, 247u8, 203u8, 114u8, 254u8, 177u8, 79u8, 11u8, 46u8,
+                                4u8, 137u8,
                             ],
                         )
                     }
@@ -31817,6 +32098,10 @@ pub mod api {
                     )
                 }
                 #[doc = " The total units of outstanding deactivated balance in the system."]
+                #[doc = ""]
+                #[doc = " This is not guaranteed to be less than or equal to [`TotalIssuance`]. Total issuance may be"]
+                #[doc = " reduced independently of this value, including while a reversible imbalance is outstanding."]
+                #[doc = " Active issuance is therefore derived using saturating subtraction."]
                 pub fn inactive_issuance(
                     &self,
                 ) -> ::subxt::storage::StaticAddress<
@@ -31950,10 +32235,10 @@ pub mod api {
                         "NisCounterpartBalances",
                         "Freezes",
                         [
-                            41u8, 196u8, 69u8, 26u8, 201u8, 141u8, 252u8, 255u8, 78u8, 216u8,
-                            102u8, 207u8, 133u8, 185u8, 86u8, 18u8, 79u8, 137u8, 132u8, 92u8,
-                            228u8, 237u8, 91u8, 125u8, 25u8, 111u8, 127u8, 212u8, 215u8, 114u8,
-                            219u8, 72u8,
+                            103u8, 248u8, 73u8, 236u8, 239u8, 124u8, 250u8, 210u8, 106u8, 200u8,
+                            122u8, 101u8, 229u8, 47u8, 253u8, 152u8, 20u8, 59u8, 6u8, 172u8, 157u8,
+                            83u8, 244u8, 197u8, 179u8, 15u8, 20u8, 168u8, 227u8, 104u8, 210u8,
+                            76u8,
                         ],
                     )
                 }
@@ -32033,7 +32318,7 @@ pub mod api {
                 }
                 pub type Output = runtime_types::bounded_collections::bounded_vec::BoundedVec<
                     runtime_types::frame_support::traits::tokens::misc::IdAmount<
-                        (),
+                        runtime_types::rococo_runtime::RuntimeFreezeReason,
                         ::core::primitive::u128,
                     >,
                 >;
@@ -32091,21 +32376,6 @@ pub mod api {
                     ::subxt::constants::StaticAddress::new_static(
                         "NisCounterpartBalances",
                         "MaxReserves",
-                        [
-                            98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
-                            125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
-                            178u8, 197u8, 113u8, 31u8, 79u8, 200u8, 90u8, 203u8, 100u8, 41u8,
-                            145u8,
-                        ],
-                    )
-                }
-                #[doc = " The maximum number of individual freeze locks that can exist on an account at any time."]
-                pub fn max_freezes(
-                    &self,
-                ) -> ::subxt::constants::StaticAddress<::core::primitive::u32> {
-                    ::subxt::constants::StaticAddress::new_static(
-                        "NisCounterpartBalances",
-                        "MaxFreezes",
                         [
                             98u8, 252u8, 116u8, 72u8, 26u8, 180u8, 225u8, 83u8, 200u8, 157u8,
                             125u8, 151u8, 53u8, 76u8, 168u8, 26u8, 10u8, 9u8, 98u8, 68u8, 9u8,
@@ -34632,6 +34902,28 @@ pub mod api {
                         ],
                     )
                 }
+                #[doc = " Per-sender window of recently committed `StreamsRoot`s for speculative messaging, newest"]
+                #[doc = " last, at most [`MAX_PROVIDES_WINDOW_SIZE`]. A receiver's `Requires` matches a root in it."]
+                #[doc = " Dropped when the sender offboards."]
+                #[doc = " After `force_set_current_head`, roots from the old chain still match while in the window."]
+                pub fn recent_provides(
+                    &self,
+                ) -> ::subxt::storage::StaticAddress<
+                    (recent_provides::input::Param0,),
+                    recent_provides::Output,
+                    ::subxt::utils::Maybe,
+                > {
+                    ::subxt::storage::StaticAddress::new_static(
+                        "ParaInclusion",
+                        "RecentProvides",
+                        [
+                            162u8, 90u8, 165u8, 85u8, 27u8, 149u8, 229u8, 153u8, 223u8, 65u8,
+                            224u8, 44u8, 176u8, 212u8, 209u8, 119u8, 134u8, 87u8, 131u8, 242u8,
+                            158u8, 237u8, 10u8, 57u8, 220u8, 160u8, 162u8, 77u8, 156u8, 253u8,
+                            160u8, 184u8,
+                        ],
+                    )
+                }
             }
             pub mod v1 {
                 use super::root_mod;
@@ -34641,6 +34933,17 @@ pub mod api {
                     pub type Param0 = runtime_types::polkadot_parachain_primitives::primitives::Id;
                 }
                 pub type Output = :: subxt :: alloc :: vec :: Vec < runtime_types :: polkadot_runtime_parachains :: inclusion :: CandidatePendingAvailability < :: subxt :: utils :: H256 , :: core :: primitive :: u32 > > ;
+            }
+            pub mod recent_provides {
+                use super::root_mod;
+                use super::runtime_types;
+                pub mod input {
+                    use super::runtime_types;
+                    pub type Param0 = runtime_types::polkadot_parachain_primitives::primitives::Id;
+                }
+                pub type Output = runtime_types::bounded_collections::bounded_vec::BoundedVec<
+                    runtime_types::polkadot_primitives::v9::speculative::StreamsRoot,
+                >;
             }
         }
     }
@@ -36878,6 +37181,9 @@ pub mod api {
             #[doc = ""]
             #[doc = "The channel can be opened only after the recipient confirms it and only on a session"]
             #[doc = "change."]
+            #[doc = ""]
+            #[doc = "If the deposit provider answers later, the request is recorded once it does. Until then,"]
+            #[doc = "other deposit requests for the sender's side of the channel are refused."]
             pub struct HrmpInitOpenChannel {
                 pub recipient: hrmp_init_open_channel::Recipient,
                 pub proposed_max_capacity: hrmp_init_open_channel::ProposedMaxCapacity,
@@ -36908,6 +37214,9 @@ pub mod api {
             #[doc = "Accept a pending open channel request from the given sender."]
             #[doc = ""]
             #[doc = "The channel will be opened only on the next session boundary."]
+            #[doc = ""]
+            #[doc = "If the deposit provider answers later, the request is confirmed once it does. Until"]
+            #[doc = "then, other deposit requests for the recipient's side of the channel are refused."]
             pub struct HrmpAcceptOpenChannel {
                 pub sender: hrmp_accept_open_channel::Sender,
             }
@@ -37097,6 +37406,9 @@ pub mod api {
             #[doc = "governed by the system, e.g. a system parachain."]
             #[doc = ""]
             #[doc = "Origin must be the `ChannelManager`."]
+            #[doc = ""]
+            #[doc = "If the deposit provider answers later, the request is recorded and confirmed once it"]
+            #[doc = "does. Until then, other deposit requests for both sides of the channel are refused."]
             pub struct ForceOpenHrmpChannel {
                 pub sender: force_open_hrmp_channel::Sender,
                 pub recipient: force_open_hrmp_channel::Recipient,
@@ -37172,6 +37484,9 @@ pub mod api {
             #[doc = "- `recipient`: A chain, `ParaId`."]
             #[doc = ""]
             #[doc = "Any signed origin can call this function."]
+            #[doc = ""]
+            #[doc = "If the deposit provider answers later, the deposits are recorded once it does. Until"]
+            #[doc = "then, other deposit requests for both sides of the channel are refused."]
             pub struct PokeChannelDeposits {
                 pub sender: poke_channel_deposits::Sender,
                 pub recipient: poke_channel_deposits::Recipient,
@@ -37234,6 +37549,9 @@ pub mod api {
                     #[doc = ""]
                     #[doc = "The channel can be opened only after the recipient confirms it and only on a session"]
                     #[doc = "change."]
+                    #[doc = ""]
+                    #[doc = "If the deposit provider answers later, the request is recorded once it does. Until then,"]
+                    #[doc = "other deposit requests for the sender's side of the channel are refused."]
                     pub fn hrmp_init_open_channel(
                         &self,
                         recipient: super::hrmp_init_open_channel::Recipient,
@@ -37260,6 +37578,9 @@ pub mod api {
                     #[doc = "Accept a pending open channel request from the given sender."]
                     #[doc = ""]
                     #[doc = "The channel will be opened only on the next session boundary."]
+                    #[doc = ""]
+                    #[doc = "If the deposit provider answers later, the request is confirmed once it does. Until"]
+                    #[doc = "then, other deposit requests for the recipient's side of the channel are refused."]
                     pub fn hrmp_accept_open_channel(
                         &self,
                         sender: super::hrmp_accept_open_channel::Sender,
@@ -37415,6 +37736,9 @@ pub mod api {
                     #[doc = "governed by the system, e.g. a system parachain."]
                     #[doc = ""]
                     #[doc = "Origin must be the `ChannelManager`."]
+                    #[doc = ""]
+                    #[doc = "If the deposit provider answers later, the request is recorded and confirmed once it"]
+                    #[doc = "does. Until then, other deposit requests for both sides of the channel are refused."]
                     pub fn force_open_hrmp_channel(
                         &self,
                         sender: super::force_open_hrmp_channel::Sender,
@@ -37479,6 +37803,9 @@ pub mod api {
                     #[doc = "- `recipient`: A chain, `ParaId`."]
                     #[doc = ""]
                     #[doc = "Any signed origin can call this function."]
+                    #[doc = ""]
+                    #[doc = "If the deposit provider answers later, the deposits are recorded once it does. Until"]
+                    #[doc = "then, other deposit requests for both sides of the channel are refused."]
                     pub fn poke_channel_deposits(
                         &self,
                         sender: super::poke_channel_deposits::Sender,
@@ -37647,7 +37974,7 @@ pub mod api {
             )]
             #[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
             #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
-            #[doc = "An HRMP channel was opened via Root origin."]
+            #[doc = "An HRMP channel was opened via Root origin, once both deposits were taken."]
             pub struct HrmpChannelForceOpened {
                 pub sender: hrmp_channel_force_opened::Sender,
                 pub recipient: hrmp_channel_force_opened::Recipient,
@@ -37722,6 +38049,62 @@ pub mod api {
                 const EVENT_NAME: &'static str = "OpenChannelDepositsUpdated";
             }
             impl ::subxt::events::DecodeAsEvent for OpenChannelDepositsUpdated {
+                fn is_event(pallet_name: &str, event_name: &str) -> bool {
+                    pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+                }
+            }
+            #[derive(
+                :: subxt :: ext :: scale_decode :: DecodeAsType,
+                :: subxt :: ext :: scale_encode :: EncodeAsType,
+                Debug,
+            )]
+            #[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+            #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+            #[doc = "The deposit provider refused a pending deposit change. Nothing was recorded."]
+            pub struct DepositRefused {
+                pub channel_id: deposit_refused::ChannelId,
+                pub error: deposit_refused::Error,
+            }
+            pub mod deposit_refused {
+                use super::runtime_types;
+                pub type ChannelId =
+                    runtime_types::polkadot_parachain_primitives::primitives::HrmpChannelId;
+                pub type Error =
+                    runtime_types::polkadot_runtime_parachains::hrmp::deposits::DepositError;
+            }
+            impl DepositRefused {
+                const PALLET_NAME: &'static str = "Hrmp";
+                const EVENT_NAME: &'static str = "DepositRefused";
+            }
+            impl ::subxt::events::DecodeAsEvent for DepositRefused {
+                fn is_event(pallet_name: &str, event_name: &str) -> bool {
+                    pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+                }
+            }
+            #[derive(
+                :: subxt :: ext :: scale_decode :: DecodeAsType,
+                :: subxt :: ext :: scale_encode :: EncodeAsType,
+                Debug,
+            )]
+            #[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+            #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+            #[doc = "A pending deposit change came back after its checks stopped passing. The deposits it"]
+            #[doc = "took were given back and nothing was recorded."]
+            pub struct DepositReturned {
+                pub channel_id: deposit_returned::ChannelId,
+                pub error: deposit_returned::Error,
+            }
+            pub mod deposit_returned {
+                use super::runtime_types;
+                pub type ChannelId =
+                    runtime_types::polkadot_parachain_primitives::primitives::HrmpChannelId;
+                pub type Error = runtime_types::sp_runtime::DispatchError;
+            }
+            impl DepositReturned {
+                const PALLET_NAME: &'static str = "Hrmp";
+                const EVENT_NAME: &'static str = "DepositReturned";
+            }
+            impl ::subxt::events::DecodeAsEvent for DepositReturned {
                 fn is_event(pallet_name: &str, event_name: &str) -> bool {
                     pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
                 }
@@ -38658,24 +39041,6 @@ pub mod api {
                         ],
                     )
                 }
-                #[doc = " `ValidatorSetCount` per session."]
-                pub fn validator_set_counts(
-                    &self,
-                ) -> ::subxt::storage::StaticAddress<
-                    (validator_set_counts::input::Param0,),
-                    validator_set_counts::Output,
-                    ::subxt::utils::Maybe,
-                > {
-                    ::subxt::storage::StaticAddress::new_static(
-                        "ParasSlashing",
-                        "ValidatorSetCounts",
-                        [
-                            12u8, 132u8, 85u8, 53u8, 169u8, 170u8, 60u8, 39u8, 204u8, 23u8, 71u8,
-                            8u8, 57u8, 67u8, 170u8, 123u8, 43u8, 18u8, 111u8, 62u8, 197u8, 89u8,
-                            71u8, 110u8, 174u8, 141u8, 7u8, 133u8, 248u8, 35u8, 238u8, 19u8,
-                        ],
-                    )
-                }
             }
             pub mod unapplied_slashes {
                 use super::root_mod;
@@ -38686,15 +39051,6 @@ pub mod api {
                     pub type Param1 = runtime_types::polkadot_core_primitives::CandidateHash;
                 }
                 pub type Output = runtime_types::polkadot_primitives::v9::slashing::PendingSlashes;
-            }
-            pub mod validator_set_counts {
-                use super::root_mod;
-                use super::runtime_types;
-                pub mod input {
-                    use super::runtime_types;
-                    pub type Param0 = ::core::primitive::u32;
-                }
-                pub type Output = ::core::primitive::u32;
             }
         }
     }
@@ -39470,6 +39826,59 @@ pub mod api {
                     pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
                 }
             }
+            #[derive(
+                :: subxt :: ext :: scale_decode :: DecodeAsType,
+                :: subxt :: ext :: scale_encode :: EncodeAsType,
+                Debug,
+            )]
+            #[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+            #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+            #[doc = "The order queue was unexpectedly full - this indicates a problem with the configuration"]
+            #[doc = "of the on-demand pallet on the Coretime chain. `dropped` indicates how many orders were"]
+            #[doc = "dropped because they couldn't be queued."]
+            pub struct UnexpectedQueueFull {
+                pub dropped: unexpected_queue_full::Dropped,
+            }
+            pub mod unexpected_queue_full {
+                use super::runtime_types;
+                pub type Dropped = ::core::primitive::u32;
+            }
+            impl UnexpectedQueueFull {
+                const PALLET_NAME: &'static str = "OnDemandAssignmentProvider";
+                const EVENT_NAME: &'static str = "UnexpectedQueueFull";
+            }
+            impl ::subxt::events::DecodeAsEvent for UnexpectedQueueFull {
+                fn is_event(pallet_name: &str, event_name: &str) -> bool {
+                    pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+                }
+            }
+            #[derive(
+                :: subxt :: ext :: scale_decode :: DecodeAsType,
+                :: subxt :: ext :: scale_encode :: EncodeAsType,
+                Debug,
+            )]
+            #[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+            #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+            #[doc = "A batch of on-demand orders from the broker chain has been queued."]
+            pub struct BatchQueued {
+                pub batch: batch_queued::Batch,
+            }
+            pub mod batch_queued {
+                use super::runtime_types;
+                pub type Batch = ::subxt::alloc::vec::Vec<(
+                    runtime_types::polkadot_parachain_primitives::primitives::Id,
+                    ::core::primitive::u32,
+                )>;
+            }
+            impl BatchQueued {
+                const PALLET_NAME: &'static str = "OnDemandAssignmentProvider";
+                const EVENT_NAME: &'static str = "BatchQueued";
+            }
+            impl ::subxt::events::DecodeAsEvent for BatchQueued {
+                fn is_event(pallet_name: &str, event_name: &str) -> bool {
+                    pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+                }
+            }
         }
         pub mod storage {
             use super::root_mod;
@@ -39683,6 +40092,9 @@ pub mod api {
             #[doc = ""]
             #[doc = "The deposit taken can be specified for this registration. Any `ParaId`"]
             #[doc = "can be registered, including sub-1000 IDs which are System Parachains."]
+            #[doc = ""]
+            #[doc = "Deprecated where registration runs through `pallet-registrar-para`: use its"]
+            #[doc = "`force_register` there, since a para registered here is unknown to that pallet."]
             pub struct ForceRegister {
                 pub who: force_register::Who,
                 pub deposit: force_register::Deposit,
@@ -39719,7 +40131,9 @@ pub mod api {
             #[doc = "Deregister a Para Id, freeing all data and returning any deposit."]
             #[doc = ""]
             #[doc = "The caller must be Root, the `para` owner, or the `para` itself. The para must be an"]
-            #[doc = "on-demand parachain."]
+            #[doc = "on-demand parachain. It is scheduled for offboarding and the deposit is only returned"]
+            #[doc = "when Root or the manager calls this again once the para is offboarded, even if the para"]
+            #[doc = "is locked."]
             pub struct Deregister {
                 pub id: deregister::Id,
             }
@@ -39980,6 +40394,9 @@ pub mod api {
                     #[doc = ""]
                     #[doc = "The deposit taken can be specified for this registration. Any `ParaId`"]
                     #[doc = "can be registered, including sub-1000 IDs which are System Parachains."]
+                    #[doc = ""]
+                    #[doc = "Deprecated where registration runs through `pallet-registrar-para`: use its"]
+                    #[doc = "`force_register` there, since a para registered here is unknown to that pallet."]
                     pub fn force_register(
                         &self,
                         who: super::force_register::Who,
@@ -40010,7 +40427,9 @@ pub mod api {
                     #[doc = "Deregister a Para Id, freeing all data and returning any deposit."]
                     #[doc = ""]
                     #[doc = "The caller must be Root, the `para` owner, or the `para` itself. The para must be an"]
-                    #[doc = "on-demand parachain."]
+                    #[doc = "on-demand parachain. It is scheduled for offboarding and the deposit is only returned"]
+                    #[doc = "when Root or the manager calls this again once the para is offboarded, even if the para"]
+                    #[doc = "is locked."]
                     pub fn deregister(
                         &self,
                         id: super::deregister::Id,
@@ -40332,6 +40751,24 @@ pub mod api {
                         ],
                     )
                 }
+                #[doc = " Deposits of deregistered paras, returned by `deregister` once they are offboarded."]
+                pub fn pending_refunds(
+                    &self,
+                ) -> ::subxt::storage::StaticAddress<
+                    (pending_refunds::input::Param0,),
+                    pending_refunds::Output,
+                    ::subxt::utils::Maybe,
+                > {
+                    ::subxt::storage::StaticAddress::new_static(
+                        "Registrar",
+                        "PendingRefunds",
+                        [
+                            190u8, 35u8, 137u8, 138u8, 54u8, 65u8, 114u8, 25u8, 227u8, 176u8, 37u8,
+                            47u8, 149u8, 11u8, 97u8, 64u8, 222u8, 73u8, 235u8, 231u8, 88u8, 115u8,
+                            19u8, 79u8, 183u8, 74u8, 136u8, 40u8, 219u8, 6u8, 229u8, 250u8,
+                        ],
+                    )
+                }
                 #[doc = " The next free `ParaId`."]
                 pub fn next_free_para_id(
                     &self,
@@ -40361,6 +40798,18 @@ pub mod api {
                 pub type Output = runtime_types::polkadot_parachain_primitives::primitives::Id;
             }
             pub mod paras {
+                use super::root_mod;
+                use super::runtime_types;
+                pub mod input {
+                    use super::runtime_types;
+                    pub type Param0 = runtime_types::polkadot_parachain_primitives::primitives::Id;
+                }
+                pub type Output = runtime_types::polkadot_runtime_common::paras_registrar::ParaInfo<
+                    ::subxt::utils::AccountId32,
+                    ::core::primitive::u128,
+                >;
+            }
+            pub mod pending_refunds {
                 use super::root_mod;
                 use super::runtime_types;
                 pub mod input {
@@ -42439,6 +42888,37 @@ pub mod api {
                     pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
                 }
             }
+            #[derive(
+                :: subxt :: ext :: scale_decode :: DecodeAsType,
+                :: subxt :: ext :: scale_encode :: EncodeAsType,
+                Debug,
+            )]
+            #[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+            #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+            #[doc = "Receive on-demand coretime orders from the `ExternalBrokerOrigin`."]
+            #[doc = ""]
+            #[doc = "Parameters:"]
+            #[doc = "-`origin`: The `ExternalBrokerOrigin`, assumed to be the coretime chain."]
+            #[doc = "-`batch`: The batch of on-demand orders."]
+            pub struct QueueOnDemandBatch {
+                pub batch: queue_on_demand_batch::Batch,
+            }
+            pub mod queue_on_demand_batch {
+                use super::runtime_types;
+                pub type Batch = ::subxt::alloc::vec::Vec<(
+                    runtime_types::polkadot_parachain_primitives::primitives::Id,
+                    ::core::primitive::u32,
+                )>;
+            }
+            impl QueueOnDemandBatch {
+                const PALLET_NAME: &'static str = "Coretime";
+                const CALL_NAME: &'static str = "queue_on_demand_batch";
+            }
+            impl ::subxt::extrinsics::DecodeAsExtrinsic for QueueOnDemandBatch {
+                fn is_extrinsic(pallet_name: &str, call_name: &str) -> bool {
+                    pallet_name == Self::PALLET_NAME && call_name == Self::CALL_NAME
+                }
+            }
             pub mod api {
                 pub struct TransactionApi;
                 impl TransactionApi {
@@ -42535,6 +43015,28 @@ pub mod api {
                                 232u8, 170u8, 35u8, 63u8, 87u8, 5u8, 108u8, 188u8, 55u8, 111u8,
                                 55u8, 22u8, 1u8, 190u8, 216u8, 233u8, 185u8, 135u8, 172u8, 15u8,
                                 254u8, 91u8, 92u8,
+                            ],
+                        )
+                    }
+                    #[doc = "Receive on-demand coretime orders from the `ExternalBrokerOrigin`."]
+                    #[doc = ""]
+                    #[doc = "Parameters:"]
+                    #[doc = "-`origin`: The `ExternalBrokerOrigin`, assumed to be the coretime chain."]
+                    #[doc = "-`batch`: The batch of on-demand orders."]
+                    pub fn queue_on_demand_batch(
+                        &self,
+                        batch: super::queue_on_demand_batch::Batch,
+                    ) -> ::subxt::transactions::StaticPayload<super::QueueOnDemandBatch>
+                    {
+                        ::subxt::transactions::StaticPayload::new_static(
+                            "Coretime",
+                            "queue_on_demand_batch",
+                            super::QueueOnDemandBatch { batch },
+                            [
+                                52u8, 207u8, 30u8, 64u8, 133u8, 28u8, 85u8, 236u8, 0u8, 227u8,
+                                101u8, 90u8, 92u8, 249u8, 22u8, 128u8, 153u8, 174u8, 83u8, 159u8,
+                                142u8, 163u8, 44u8, 107u8, 174u8, 211u8, 250u8, 120u8, 208u8, 94u8,
+                                237u8, 64u8,
                             ],
                         )
                     }
@@ -43681,9 +44183,16 @@ pub mod api {
             #[doc = "Claims assets trapped on this pallet because of leftover assets during XCM execution."]
             #[doc = ""]
             #[doc = "- `origin`: Anyone can call this extrinsic."]
-            #[doc = "- `assets`: The exact assets that were trapped. Use the version to specify what version"]
-            #[doc = "was the latest when they were trapped."]
+            #[doc = "- `assets`: The assets to claim. Use the version to specify what version was the latest"]
+            #[doc = "  when they were trapped. Legacy traps (see below) can only be claimed with the exact"]
+            #[doc = "  assets that were trapped."]
             #[doc = "- `beneficiary`: The location/account where the claimed assets will be deposited."]
+            #[doc = ""]
+            #[doc = "This also claims traps made before trapped assets were held by the trap account (see"]
+            #[doc = "[`LegacyAssetTraps`]). Those are deprecated and will be removed by December 2027,"]
+            #[doc = "together with any assets still unclaimed in them."]
+            #[doc = ""]
+            #[doc = "The weight of this call is linear in the number of assets claimed."]
             pub struct ClaimAssets {
                 pub assets: ::subxt::alloc::boxed::Box<claim_assets::Assets>,
                 pub beneficiary: ::subxt::alloc::boxed::Box<claim_assets::Beneficiary>,
@@ -44306,9 +44815,16 @@ pub mod api {
                     #[doc = "Claims assets trapped on this pallet because of leftover assets during XCM execution."]
                     #[doc = ""]
                     #[doc = "- `origin`: Anyone can call this extrinsic."]
-                    #[doc = "- `assets`: The exact assets that were trapped. Use the version to specify what version"]
-                    #[doc = "was the latest when they were trapped."]
+                    #[doc = "- `assets`: The assets to claim. Use the version to specify what version was the latest"]
+                    #[doc = "  when they were trapped. Legacy traps (see below) can only be claimed with the exact"]
+                    #[doc = "  assets that were trapped."]
                     #[doc = "- `beneficiary`: The location/account where the claimed assets will be deposited."]
+                    #[doc = ""]
+                    #[doc = "This also claims traps made before trapped assets were held by the trap account (see"]
+                    #[doc = "[`LegacyAssetTraps`]). Those are deprecated and will be removed by December 2027,"]
+                    #[doc = "together with any assets still unclaimed in them."]
+                    #[doc = ""]
+                    #[doc = "The weight of this call is linear in the number of assets claimed."]
                     pub fn claim_assets(
                         &self,
                         assets: super::claim_assets::Assets,
@@ -44876,7 +45392,11 @@ pub mod api {
             )]
             #[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
             #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
-            #[doc = "Some assets have been placed in an asset trap."]
+            #[doc = "Some assets have been placed in an asset trap: they are held by the trap account and"]
+            #[doc = "claimable by `origin`."]
+            #[doc = ""]
+            #[doc = "`hash` is the hash of `origin` and `assets`. It identifies the trap in events only;"]
+            #[doc = "claims don't need it."]
             pub struct AssetsTrapped {
                 pub hash: assets_trapped::Hash,
                 pub origin: assets_trapped::Origin,
@@ -44893,6 +45413,42 @@ pub mod api {
                 const EVENT_NAME: &'static str = "AssetsTrapped";
             }
             impl ::subxt::events::DecodeAsEvent for AssetsTrapped {
+                fn is_event(pallet_name: &str, event_name: &str) -> bool {
+                    pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
+                }
+            }
+            #[derive(
+                :: subxt :: ext :: scale_decode :: DecodeAsType,
+                :: subxt :: ext :: scale_encode :: EncodeAsType,
+                Debug,
+            )]
+            #[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+            #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+            #[doc = "The trap account could not receive this `asset`, so it was burned instead of being held"]
+            #[doc = "in it. It is still recorded as trapped for `origin`, and doesn't block claiming the"]
+            #[doc = "other assets trapped with it."]
+            #[doc = ""]
+            #[doc = "It becomes claimable once the trap account is funded with the asset, by the asset's"]
+            #[doc = "issuer or through governance. Use this event as evidence. `hash` is the hash of"]
+            #[doc = "`origin` and `asset` alone, for events only."]
+            pub struct AssetsTrapFailed {
+                pub hash: assets_trap_failed::Hash,
+                pub origin: assets_trap_failed::Origin,
+                pub asset: assets_trap_failed::Asset,
+                pub error: assets_trap_failed::Error,
+            }
+            pub mod assets_trap_failed {
+                use super::runtime_types;
+                pub type Hash = ::subxt::utils::H256;
+                pub type Origin = runtime_types::staging_xcm::v5::location::Location;
+                pub type Asset = runtime_types::staging_xcm::v5::asset::Asset;
+                pub type Error = runtime_types::xcm::v5::traits::Error;
+            }
+            impl AssetsTrapFailed {
+                const PALLET_NAME: &'static str = "XcmPallet";
+                const EVENT_NAME: &'static str = "AssetsTrapFailed";
+            }
+            impl ::subxt::events::DecodeAsEvent for AssetsTrapFailed {
                 fn is_event(pallet_name: &str, event_name: &str) -> bool {
                     pallet_name == Self::PALLET_NAME && event_name == Self::EVENT_NAME
                 }
@@ -45196,7 +45752,8 @@ pub mod api {
             )]
             #[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
             #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
-            #[doc = "Some assets have been claimed from an asset trap"]
+            #[doc = "Some assets have been claimed from an asset trap. `hash` is the hash of `origin` and"]
+            #[doc = "`assets`, for events only."]
             pub struct AssetsClaimed {
                 pub hash: assets_claimed::Hash,
                 pub origin: assets_claimed::Origin,
@@ -45360,10 +45917,72 @@ pub mod api {
                         ],
                     )
                 }
-                #[doc = " The existing asset traps."]
+                #[doc = " The trapped fungible assets: for each claimer and asset, the amount the claimer can claim."]
+                #[doc = ""]
+                #[doc = " The trapped assets themselves are held by the trap account (see"]
+                #[doc = " [`Config::TrapAccountLocation`]). Amounts trapped for the same claimer and asset add up, and"]
+                #[doc = " a claim can take any part of them."]
+                #[doc = ""]
+                #[doc = " Keys are encoded in the XCM version current when the assets were trapped. Claims look them"]
+                #[doc = " up in the version named by their ticket, the current one by default."]
+                pub fn held_asset_traps(
+                    &self,
+                ) -> ::subxt::storage::StaticAddress<
+                    (
+                        held_asset_traps::input::Param0,
+                        held_asset_traps::input::Param1,
+                    ),
+                    held_asset_traps::Output,
+                    ::subxt::utils::Maybe,
+                > {
+                    ::subxt::storage::StaticAddress::new_static(
+                        "XcmPallet",
+                        "HeldAssetTraps",
+                        [
+                            9u8, 224u8, 180u8, 41u8, 254u8, 126u8, 161u8, 43u8, 183u8, 51u8, 225u8,
+                            85u8, 189u8, 160u8, 209u8, 124u8, 30u8, 99u8, 241u8, 1u8, 148u8, 192u8,
+                            251u8, 229u8, 158u8, 206u8, 248u8, 180u8, 133u8, 92u8, 224u8, 236u8,
+                        ],
+                    )
+                }
+                #[doc = " The trapped non-fungible assets: each key is a claimer, an asset class and an instance of"]
+                #[doc = " it that the claimer can claim."]
+                #[doc = ""]
+                #[doc = " The trapped instances are held by the trap account, like the fungible assets in"]
+                #[doc = " [`HeldAssetTraps`], and their keys are encoded the same way."]
+                pub fn held_non_fungible_asset_traps(
+                    &self,
+                ) -> ::subxt::storage::StaticAddress<
+                    (
+                        held_non_fungible_asset_traps::input::Param0,
+                        held_non_fungible_asset_traps::input::Param1,
+                        held_non_fungible_asset_traps::input::Param2,
+                    ),
+                    held_non_fungible_asset_traps::Output,
+                    ::subxt::utils::Maybe,
+                > {
+                    ::subxt::storage::StaticAddress::new_static(
+                        "XcmPallet",
+                        "HeldNonFungibleAssetTraps",
+                        [
+                            218u8, 139u8, 161u8, 244u8, 240u8, 177u8, 41u8, 57u8, 29u8, 224u8,
+                            192u8, 216u8, 208u8, 236u8, 15u8, 72u8, 26u8, 232u8, 33u8, 240u8,
+                            111u8, 36u8, 168u8, 53u8, 20u8, 100u8, 150u8, 203u8, 189u8, 249u8,
+                            138u8, 133u8,
+                        ],
+                    )
+                }
+                #[doc = " Asset traps made before trapped assets were held by the trap account. Nothing is added"]
+                #[doc = " here anymore; entries are only removed when claimed."]
                 #[doc = ""]
                 #[doc = " Key is the blake2 256 hash of (origin, versioned `Assets`) pair. Value is the number of"]
                 #[doc = " times this pair has been trapped (usually just 1 if it exists at all)."]
+                #[doc = ""]
+                #[doc = " Stored under the `AssetTraps` storage prefix, where these traps were recorded before, so"]
+                #[doc = " that they become legacy traps without being moved."]
+                #[doc = ""]
+                #[doc = " Deprecated: legacy traps will be removed by December 2027, together with any assets still"]
+                #[doc = " unclaimed in them. See the [crate docs](crate#legacy-traps-deprecated)."]
                 pub fn asset_traps(
                     &self,
                 ) -> ::subxt::storage::StaticAddress<
@@ -45647,6 +46266,27 @@ pub mod api {
                 }
                 pub type Output =
                     runtime_types::pallet_xcm::pallet::QueryStatus<::core::primitive::u32>;
+            }
+            pub mod held_asset_traps {
+                use super::root_mod;
+                use super::runtime_types;
+                pub mod input {
+                    use super::runtime_types;
+                    pub type Param0 = runtime_types::xcm::VersionedLocation;
+                    pub type Param1 = runtime_types::xcm::VersionedAssetId;
+                }
+                pub type Output = ::core::primitive::u128;
+            }
+            pub mod held_non_fungible_asset_traps {
+                use super::root_mod;
+                use super::runtime_types;
+                pub mod input {
+                    use super::runtime_types;
+                    pub type Param0 = runtime_types::xcm::VersionedLocation;
+                    pub type Param1 = runtime_types::xcm::VersionedAssetId;
+                    pub type Param2 = runtime_types::staging_xcm::v5::asset::AssetInstance;
+                }
+                pub type Output = ();
             }
             pub mod asset_traps {
                 use super::root_mod;
@@ -46978,8 +47618,8 @@ pub mod api {
             #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
             #[doc = "Forcefully establish a channel from the sender to the recipient."]
             #[doc = ""]
-            #[doc = "This is equivalent to sending an `Hrmp::hrmp_init_open_channel` extrinsic followed by"]
-            #[doc = "`Hrmp::hrmp_accept_open_channel`."]
+            #[doc = "This is similar to sending an `Hrmp::hrmp_init_open_channel` extrinsic followed by"]
+            #[doc = "`Hrmp::hrmp_accept_open_channel` but in one go."]
             pub struct SudoEstablishHrmpChannel {
                 pub sender: sudo_establish_hrmp_channel::Sender,
                 pub recipient: sudo_establish_hrmp_channel::Recipient,
@@ -47108,8 +47748,8 @@ pub mod api {
                     }
                     #[doc = "Forcefully establish a channel from the sender to the recipient."]
                     #[doc = ""]
-                    #[doc = "This is equivalent to sending an `Hrmp::hrmp_init_open_channel` extrinsic followed by"]
-                    #[doc = "`Hrmp::hrmp_accept_open_channel`."]
+                    #[doc = "This is similar to sending an `Hrmp::hrmp_init_open_channel` extrinsic followed by"]
+                    #[doc = "`Hrmp::hrmp_accept_open_channel` but in one go."]
                     pub fn sudo_establish_hrmp_channel(
                         &self,
                         sender: super::sudo_establish_hrmp_channel::Sender,
@@ -48827,10 +49467,10 @@ pub mod api {
                                 call: ::subxt::alloc::boxed::Box::new(call),
                             },
                             [
-                                219u8, 200u8, 139u8, 130u8, 3u8, 104u8, 216u8, 103u8, 115u8, 45u8,
-                                68u8, 185u8, 101u8, 42u8, 189u8, 248u8, 95u8, 207u8, 227u8, 82u8,
-                                186u8, 198u8, 43u8, 100u8, 70u8, 194u8, 133u8, 211u8, 101u8, 235u8,
-                                240u8, 106u8,
+                                213u8, 92u8, 181u8, 64u8, 163u8, 242u8, 78u8, 228u8, 184u8, 219u8,
+                                174u8, 108u8, 2u8, 144u8, 114u8, 140u8, 0u8, 176u8, 174u8, 6u8,
+                                143u8, 99u8, 8u8, 89u8, 172u8, 187u8, 186u8, 138u8, 154u8, 121u8,
+                                68u8, 72u8,
                             ],
                         )
                     }
@@ -48853,10 +49493,10 @@ pub mod api {
                                 weight,
                             },
                             [
-                                223u8, 216u8, 176u8, 108u8, 117u8, 231u8, 187u8, 42u8, 176u8,
-                                220u8, 120u8, 178u8, 127u8, 178u8, 63u8, 153u8, 117u8, 100u8, 48u8,
-                                249u8, 143u8, 20u8, 132u8, 187u8, 169u8, 81u8, 251u8, 161u8, 76u8,
-                                183u8, 135u8, 91u8,
+                                201u8, 167u8, 166u8, 117u8, 129u8, 108u8, 88u8, 157u8, 5u8, 54u8,
+                                86u8, 138u8, 134u8, 230u8, 65u8, 192u8, 205u8, 246u8, 167u8, 99u8,
+                                58u8, 43u8, 248u8, 223u8, 175u8, 212u8, 139u8, 82u8, 255u8, 28u8,
+                                213u8, 240u8,
                             ],
                         )
                     }
@@ -48895,10 +49535,10 @@ pub mod api {
                                 call: ::subxt::alloc::boxed::Box::new(call),
                             },
                             [
-                                166u8, 140u8, 254u8, 79u8, 29u8, 102u8, 192u8, 175u8, 158u8, 203u8,
-                                245u8, 232u8, 29u8, 140u8, 78u8, 137u8, 163u8, 26u8, 213u8, 246u8,
-                                189u8, 247u8, 144u8, 107u8, 248u8, 151u8, 213u8, 85u8, 216u8, 68u8,
-                                217u8, 255u8,
+                                141u8, 81u8, 173u8, 87u8, 174u8, 205u8, 103u8, 230u8, 103u8, 91u8,
+                                187u8, 149u8, 226u8, 115u8, 115u8, 196u8, 26u8, 44u8, 197u8, 140u8,
+                                44u8, 214u8, 217u8, 54u8, 195u8, 49u8, 35u8, 191u8, 173u8, 49u8,
+                                118u8, 40u8,
                             ],
                         )
                     }
@@ -50045,8 +50685,23 @@ pub mod api {
                     #[codec(index = 5)]
                     #[doc = "Unreserve some balance from a user by force."]
                     #[doc = ""]
+                    #[doc = "Only acts on the part of the reserved balance that does not back a hold or a named"]
+                    #[doc = "reserve."]
+                    #[doc = ""]
                     #[doc = "Can only be called by ROOT."]
                     force_unreserve {
+                        who: ::subxt::utils::MultiAddress<::subxt::utils::AccountId32, ()>,
+                        amount: ::core::primitive::u128,
+                    },
+                    #[codec(index = 11)]
+                    #[doc = "Unreserve some balance of the named reserve `id` from a user by force."]
+                    #[doc = ""]
+                    #[doc = "Only acts on that named reserve, and never on the part of the reserved balance that"]
+                    #[doc = "backs a hold."]
+                    #[doc = ""]
+                    #[doc = "Can only be called by ROOT."]
+                    force_unreserve_named {
+                        id: [::core::primitive::u8; 8usize],
                         who: ::subxt::utils::MultiAddress<::subxt::utils::AccountId32, ()>,
                         amount: ::core::primitive::u128,
                     },
@@ -50133,7 +50788,7 @@ pub mod api {
                     #[doc = "Number of holds exceed `VariantCountOf<T::RuntimeHoldReason>`."]
                     TooManyHolds,
                     #[codec(index = 9)]
-                    #[doc = "Number of freezes exceed `MaxFreezes`."]
+                    #[doc = "Number of freezes exceed `VariantCountOf<T::RuntimeFreezeReason>`."]
                     TooManyFreezes,
                     #[codec(index = 10)]
                     #[doc = "The issuance cannot be modified since it is already deactivated."]
@@ -51349,7 +52004,7 @@ pub mod api {
                     #[doc = "- `conviction`: The conviction that will be attached to the delegated votes. When the"]
                     #[doc = "  account is undelegated, the funds will be locked for the corresponding period."]
                     #[doc = "- `balance`: The amount of the account's balance to be used in delegating. This must not"]
-                    #[doc = "  be more than the account's current balance."]
+                    #[doc = "  be zero and must not be more than the account's current balance."]
                     #[doc = ""]
                     #[doc = "Emits `Delegated`."]
                     #[doc = ""]
@@ -51494,6 +52149,9 @@ pub mod api {
                     #[codec(index = 11)]
                     #[doc = "The class ID supplied is invalid."]
                     BadClass,
+                    #[codec(index = 12)]
+                    #[doc = "A balance of zero cannot be delegated."]
+                    ZeroBalance,
                 }
                 #[derive(
                     :: subxt :: ext :: scale_decode :: DecodeAsType,
@@ -54828,6 +55486,15 @@ pub mod api {
                     #[doc = ""]
                     #[doc = "Emits `SubmissionDepositRefunded`."]
                     refund_submission_deposit { index: ::core::primitive::u32 },
+                    #[codec(index = 9)]
+                    #[doc = "Slash the Submission Deposit for a rejected or timed-out referendum."]
+                    #[doc = ""]
+                    #[doc = "- `origin`: must be `Signed` or `Root`."]
+                    #[doc = "- `index`: The index of a rejected or timed-out referendum whose Submission Deposit has"]
+                    #[doc = "  not yet been slashed."]
+                    #[doc = ""]
+                    #[doc = "Emits `DepositSlashed`."]
+                    slash_submission_deposit { index: ::core::primitive::u32 },
                     #[codec(index = 8)]
                     #[doc = "Set or clear metadata of a referendum."]
                     #[doc = ""]
@@ -55407,7 +56074,8 @@ pub mod api {
                     #[doc = "original task's configuration, but will have a lower value for `remaining` than the"]
                     #[doc = "original `total_retries`."]
                     #[doc = ""]
-                    #[doc = "This call **cannot** be used to set a retry configuration for a named task."]
+                    #[doc = "This call **cannot** be used to set a retry configuration for a named task; it fails"]
+                    #[doc = "with [`Error::Named`]. Use [`Pallet::set_retry_named`] for those."]
                     set_retry {
                         task: (::core::primitive::u32, ::core::primitive::u32),
                         retries: ::core::primitive::u8,
@@ -55435,6 +56103,10 @@ pub mod api {
                     },
                     #[codec(index = 8)]
                     #[doc = "Removes the retry configuration of a task."]
+                    #[doc = ""]
+                    #[doc = "Unlike [`Pallet::set_retry`], this accepts named tasks too: dropping a retry"]
+                    #[doc = "configuration is always safe, and configurations left by older runtimes still need a"]
+                    #[doc = "way out. The `RetryCancelled` event therefore carries `id: None` even for a named task."]
                     cancel_retry {
                         task: (::core::primitive::u32, ::core::primitive::u32),
                     },
@@ -57518,6 +58190,10 @@ pub mod api {
                     #[codec(index = 0)]
                     whitelist_call { call_hash: ::subxt::utils::H256 },
                     #[codec(index = 1)]
+                    #[doc = "Remove a call hash from the whitelist."]
+                    #[doc = ""]
+                    #[doc = "Leaves any live [`DeferredDispatch`] entry in place, so re-whitelisting the hash before"]
+                    #[doc = "it expires re-enables relayed execution."]
                     remove_whitelisted_call { call_hash: ::subxt::utils::H256 },
                     #[codec(index = 2)]
                     dispatch_whitelisted_call {
@@ -57719,7 +58395,7 @@ pub mod api {
                 #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
                 #[doc = "Contains a variant per dispatchable extrinsic that this pallet has."]
                 pub enum Call {
-                    # [codec (index = 0)] send { dest : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , message : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedXcm > , } , # [codec (index = 1)] # [doc = "Teleport some assets from the local chain to some destination chain."] # [doc = ""] # [doc = "**This function is deprecated: Use `limited_teleport_assets` instead.**"] # [doc = ""] # [doc = "Fee payment on the destination side is made from the asset in the `assets` vector of"] # [doc = "index `fee_asset_item`. The weight limit for fees is not provided and thus is unlimited,"] # [doc = "with all fees taken as needed from the asset."] # [doc = ""] # [doc = "- `origin`: Must be capable of withdrawing the `assets` and executing XCM."] # [doc = "- `dest`: Destination context for the assets. Will typically be `[Parent,"] # [doc = "  Parachain(..)]` to send from parachain to parachain, or `[Parachain(..)]` to send from"] # [doc = "  relay to parachain."] # [doc = "- `beneficiary`: A beneficiary location for the assets in the context of `dest`. Will"] # [doc = "  generally be an `AccountId32` value."] # [doc = "- `assets`: The assets to be withdrawn. This should include the assets used to pay the"] # [doc = "  fee on the `dest` chain."] # [doc = "- `fee_asset_item`: The index into `assets` of the item which should be used to pay"] # [doc = "  fees."] teleport_assets { dest : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , beneficiary : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , assets : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedAssets > , fee_asset_item : :: core :: primitive :: u32 , } , # [codec (index = 2)] # [doc = "Transfer some assets from the local chain to the destination chain through their local,"] # [doc = "destination or remote reserve."] # [doc = ""] # [doc = "`assets` must have same reserve location and may not be teleportable to `dest`."] # [doc = " - `assets` have local reserve: transfer assets to sovereign account of destination"] # [doc = "   chain and forward a notification XCM to `dest` to mint and deposit reserve-based"] # [doc = "   assets to `beneficiary`."] # [doc = " - `assets` have destination reserve: burn local assets and forward a notification to"] # [doc = "   `dest` chain to withdraw the reserve assets from this chain's sovereign account and"] # [doc = "   deposit them to `beneficiary`."] # [doc = " - `assets` have remote reserve: burn local assets, forward XCM to reserve chain to move"] # [doc = "   reserves from this chain's SA to `dest` chain's SA, and forward another XCM to `dest`"] # [doc = "   to mint and deposit reserve-based assets to `beneficiary`."] # [doc = ""] # [doc = "**This function is deprecated: Use `limited_reserve_transfer_assets` instead.**"] # [doc = ""] # [doc = "Fee payment on the destination side is made from the asset in the `assets` vector of"] # [doc = "index `fee_asset_item`. The weight limit for fees is not provided and thus is unlimited,"] # [doc = "with all fees taken as needed from the asset."] # [doc = ""] # [doc = "- `origin`: Must be capable of withdrawing the `assets` and executing XCM."] # [doc = "- `dest`: Destination context for the assets. Will typically be `[Parent,"] # [doc = "  Parachain(..)]` to send from parachain to parachain, or `[Parachain(..)]` to send from"] # [doc = "  relay to parachain."] # [doc = "- `beneficiary`: A beneficiary location for the assets in the context of `dest`. Will"] # [doc = "  generally be an `AccountId32` value."] # [doc = "- `assets`: The assets to be withdrawn. This should include the assets used to pay the"] # [doc = "  fee on the `dest` (and possibly reserve) chains."] # [doc = "- `fee_asset_item`: The index into `assets` of the item which should be used to pay"] # [doc = "  fees."] reserve_transfer_assets { dest : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , beneficiary : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , assets : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedAssets > , fee_asset_item : :: core :: primitive :: u32 , } , # [codec (index = 3)] # [doc = "Execute an XCM message from a local, signed, origin."] # [doc = ""] # [doc = "An event is deposited indicating whether `msg` could be executed completely or only"] # [doc = "partially."] # [doc = ""] # [doc = "No more than `max_weight` will be used in its attempted execution. If this is less than"] # [doc = "the maximum amount of weight that the message could take to be executed, then no"] # [doc = "execution attempt will be made."] execute { message : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedXcm > , max_weight : runtime_types :: sp_weights :: weight_v2 :: Weight , } , # [codec (index = 4)] # [doc = "Extoll that a particular destination can be communicated with through a particular"] # [doc = "version of XCM."] # [doc = ""] # [doc = "- `origin`: Must be an origin specified by AdminOrigin."] # [doc = "- `location`: The destination that is being described."] # [doc = "- `xcm_version`: The latest version of XCM that `location` supports."] force_xcm_version { location : :: subxt :: alloc :: boxed :: Box < runtime_types :: staging_xcm :: v5 :: location :: Location > , version : :: core :: primitive :: u32 , } , # [codec (index = 5)] # [doc = "Set a safe XCM version (the version that XCM should be encoded with if the most recent"] # [doc = "version a destination can accept is unknown)."] # [doc = ""] # [doc = "- `origin`: Must be an origin specified by AdminOrigin."] # [doc = "- `maybe_xcm_version`: The default XCM encoding version, or `None` to disable."] force_default_xcm_version { maybe_xcm_version : :: core :: option :: Option < :: core :: primitive :: u32 > , } , # [codec (index = 6)] # [doc = "Ask a location to notify us regarding their XCM version and any changes to it."] # [doc = ""] # [doc = "- `origin`: Must be an origin specified by AdminOrigin."] # [doc = "- `location`: The location to which we should subscribe for XCM version notifications."] force_subscribe_version_notify { location : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , } , # [codec (index = 7)] # [doc = "Require that a particular destination should no longer notify us regarding any XCM"] # [doc = "version changes."] # [doc = ""] # [doc = "- `origin`: Must be an origin specified by AdminOrigin."] # [doc = "- `location`: The location to which we are currently subscribed for XCM version"] # [doc = "  notifications which we no longer desire."] force_unsubscribe_version_notify { location : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , } , # [codec (index = 8)] # [doc = "Transfer some assets from the local chain to the destination chain through their local,"] # [doc = "destination or remote reserve."] # [doc = ""] # [doc = "`assets` must have same reserve location and may not be teleportable to `dest`."] # [doc = " - `assets` have local reserve: transfer assets to sovereign account of destination"] # [doc = "   chain and forward a notification XCM to `dest` to mint and deposit reserve-based"] # [doc = "   assets to `beneficiary`."] # [doc = " - `assets` have destination reserve: burn local assets and forward a notification to"] # [doc = "   `dest` chain to withdraw the reserve assets from this chain's sovereign account and"] # [doc = "   deposit them to `beneficiary`."] # [doc = " - `assets` have remote reserve: burn local assets, forward XCM to reserve chain to move"] # [doc = "   reserves from this chain's SA to `dest` chain's SA, and forward another XCM to `dest`"] # [doc = "   to mint and deposit reserve-based assets to `beneficiary`."] # [doc = ""] # [doc = "Fee payment on the destination side is made from the asset in the `assets` vector of"] # [doc = "index `fee_asset_item`, up to enough to pay for `weight_limit` of weight. If more weight"] # [doc = "is needed than `weight_limit`, then the operation will fail and the sent assets may be"] # [doc = "at risk."] # [doc = ""] # [doc = "- `origin`: Must be capable of withdrawing the `assets` and executing XCM."] # [doc = "- `dest`: Destination context for the assets. Will typically be `[Parent,"] # [doc = "  Parachain(..)]` to send from parachain to parachain, or `[Parachain(..)]` to send from"] # [doc = "  relay to parachain."] # [doc = "- `beneficiary`: A beneficiary location for the assets in the context of `dest`. Will"] # [doc = "  generally be an `AccountId32` value."] # [doc = "- `assets`: The assets to be withdrawn. This should include the assets used to pay the"] # [doc = "  fee on the `dest` (and possibly reserve) chains."] # [doc = "- `fee_asset_item`: The index into `assets` of the item which should be used to pay"] # [doc = "  fees."] # [doc = "- `weight_limit`: The remote-side weight limit, if any, for the XCM fee purchase."] limited_reserve_transfer_assets { dest : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , beneficiary : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , assets : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedAssets > , fee_asset_item : :: core :: primitive :: u32 , weight_limit : runtime_types :: xcm :: v3 :: WeightLimit , } , # [codec (index = 9)] # [doc = "Teleport some assets from the local chain to some destination chain."] # [doc = ""] # [doc = "Fee payment on the destination side is made from the asset in the `assets` vector of"] # [doc = "index `fee_asset_item`, up to enough to pay for `weight_limit` of weight. If more weight"] # [doc = "is needed than `weight_limit`, then the operation will fail and the sent assets may be"] # [doc = "at risk."] # [doc = ""] # [doc = "- `origin`: Must be capable of withdrawing the `assets` and executing XCM."] # [doc = "- `dest`: Destination context for the assets. Will typically be `[Parent,"] # [doc = "  Parachain(..)]` to send from parachain to parachain, or `[Parachain(..)]` to send from"] # [doc = "  relay to parachain."] # [doc = "- `beneficiary`: A beneficiary location for the assets in the context of `dest`. Will"] # [doc = "  generally be an `AccountId32` value."] # [doc = "- `assets`: The assets to be withdrawn. This should include the assets used to pay the"] # [doc = "  fee on the `dest` chain."] # [doc = "- `fee_asset_item`: The index into `assets` of the item which should be used to pay"] # [doc = "  fees."] # [doc = "- `weight_limit`: The remote-side weight limit, if any, for the XCM fee purchase."] limited_teleport_assets { dest : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , beneficiary : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , assets : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedAssets > , fee_asset_item : :: core :: primitive :: u32 , weight_limit : runtime_types :: xcm :: v3 :: WeightLimit , } , # [codec (index = 10)] # [doc = "Set or unset the global suspension state of the XCM executor."] # [doc = ""] # [doc = "- `origin`: Must be an origin specified by AdminOrigin."] # [doc = "- `suspended`: `true` to suspend, `false` to resume."] force_suspension { suspended : :: core :: primitive :: bool , } , # [codec (index = 11)] # [doc = "Transfer some assets from the local chain to the destination chain through their local,"] # [doc = "destination or remote reserve, or through teleports."] # [doc = ""] # [doc = "Fee payment on the destination side is made from the asset in the `assets` vector of"] # [doc = "index `fee_asset_item` (hence referred to as `fees`), up to enough to pay for"] # [doc = "`weight_limit` of weight. If more weight is needed than `weight_limit`, then the"] # [doc = "operation will fail and the sent assets may be at risk."] # [doc = ""] # [doc = "`assets` (excluding `fees`) must have same reserve location or otherwise be teleportable"] # [doc = "to `dest`, no limitations imposed on `fees`."] # [doc = " - for local reserve: transfer assets to sovereign account of destination chain and"] # [doc = "   forward a notification XCM to `dest` to mint and deposit reserve-based assets to"] # [doc = "   `beneficiary`."] # [doc = " - for destination reserve: burn local assets and forward a notification to `dest` chain"] # [doc = "   to withdraw the reserve assets from this chain's sovereign account and deposit them"] # [doc = "   to `beneficiary`."] # [doc = " - for remote reserve: burn local assets, forward XCM to reserve chain to move reserves"] # [doc = "   from this chain's SA to `dest` chain's SA, and forward another XCM to `dest` to mint"] # [doc = "   and deposit reserve-based assets to `beneficiary`."] # [doc = " - for teleports: burn local assets and forward XCM to `dest` chain to mint/teleport"] # [doc = "   assets and deposit them to `beneficiary`."] # [doc = ""] # [doc = "- `origin`: Must be capable of withdrawing the `assets` and executing XCM."] # [doc = "- `dest`: Destination context for the assets. Will typically be `X2(Parent,"] # [doc = "  Parachain(..))` to send from parachain to parachain, or `X1(Parachain(..))` to send"] # [doc = "  from relay to parachain."] # [doc = "- `beneficiary`: A beneficiary location for the assets in the context of `dest`. Will"] # [doc = "  generally be an `AccountId32` value."] # [doc = "- `assets`: The assets to be withdrawn. This should include the assets used to pay the"] # [doc = "  fee on the `dest` (and possibly reserve) chains."] # [doc = "- `fee_asset_item`: The index into `assets` of the item which should be used to pay"] # [doc = "  fees."] # [doc = "- `weight_limit`: The remote-side weight limit, if any, for the XCM fee purchase."] transfer_assets { dest : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , beneficiary : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , assets : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedAssets > , fee_asset_item : :: core :: primitive :: u32 , weight_limit : runtime_types :: xcm :: v3 :: WeightLimit , } , # [codec (index = 12)] # [doc = "Claims assets trapped on this pallet because of leftover assets during XCM execution."] # [doc = ""] # [doc = "- `origin`: Anyone can call this extrinsic."] # [doc = "- `assets`: The exact assets that were trapped. Use the version to specify what version"] # [doc = "was the latest when they were trapped."] # [doc = "- `beneficiary`: The location/account where the claimed assets will be deposited."] claim_assets { assets : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedAssets > , beneficiary : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , } , # [codec (index = 13)] # [doc = "Transfer assets from the local chain to the destination chain using explicit transfer"] # [doc = "types for assets and fees."] # [doc = ""] # [doc = "`assets` must have same reserve location or may be teleportable to `dest`. Caller must"] # [doc = "provide the `assets_transfer_type` to be used for `assets`:"] # [doc = " - `TransferType::LocalReserve`: transfer assets to sovereign account of destination"] # [doc = "   chain and forward a notification XCM to `dest` to mint and deposit reserve-based"] # [doc = "   assets to `beneficiary`."] # [doc = " - `TransferType::DestinationReserve`: burn local assets and forward a notification to"] # [doc = "   `dest` chain to withdraw the reserve assets from this chain's sovereign account and"] # [doc = "   deposit them to `beneficiary`."] # [doc = " - `TransferType::RemoteReserve(reserve)`: burn local assets, forward XCM to `reserve`"] # [doc = "   chain to move reserves from this chain's SA to `dest` chain's SA, and forward another"] # [doc = "   XCM to `dest` to mint and deposit reserve-based assets to `beneficiary`. Typically"] # [doc = "   the remote `reserve` is Asset Hub."] # [doc = " - `TransferType::Teleport`: burn local assets and forward XCM to `dest` chain to"] # [doc = "   mint/teleport assets and deposit them to `beneficiary`."] # [doc = ""] # [doc = "On the destination chain, as well as any intermediary hops, `BuyExecution` is used to"] # [doc = "buy execution using transferred `assets` identified by `remote_fees_id`."] # [doc = "Make sure enough of the specified `remote_fees_id` asset is included in the given list"] # [doc = "of `assets`. `remote_fees_id` should be enough to pay for `weight_limit`. If more weight"] # [doc = "is needed than `weight_limit`, then the operation will fail and the sent assets may be"] # [doc = "at risk."] # [doc = ""] # [doc = "`remote_fees_id` may use different transfer type than rest of `assets` and can be"] # [doc = "specified through `fees_transfer_type`."] # [doc = ""] # [doc = "The caller needs to specify what should happen to the transferred assets once they reach"] # [doc = "the `dest` chain. This is done through the `custom_xcm_on_dest` parameter, which"] # [doc = "contains the instructions to execute on `dest` as a final step."] # [doc = "  This is usually as simple as:"] # [doc = "  `Xcm(vec![DepositAsset { assets: Wild(AllCounted(assets.len())), beneficiary }])`,"] # [doc = "  but could be something more exotic like sending the `assets` even further."] # [doc = ""] # [doc = "- `origin`: Must be capable of withdrawing the `assets` and executing XCM."] # [doc = "- `dest`: Destination context for the assets. Will typically be `[Parent,"] # [doc = "  Parachain(..)]` to send from parachain to parachain, or `[Parachain(..)]` to send from"] # [doc = "  relay to parachain, or `(parents: 2, (GlobalConsensus(..), ..))` to send from"] # [doc = "  parachain across a bridge to another ecosystem destination."] # [doc = "- `assets`: The assets to be withdrawn. This should include the assets used to pay the"] # [doc = "  fee on the `dest` (and possibly reserve) chains."] # [doc = "- `assets_transfer_type`: The XCM `TransferType` used to transfer the `assets`."] # [doc = "- `remote_fees_id`: One of the included `assets` to be used to pay fees."] # [doc = "- `fees_transfer_type`: The XCM `TransferType` used to transfer the `fees` assets."] # [doc = "- `custom_xcm_on_dest`: The XCM to be executed on `dest` chain as the last step of the"] # [doc = "  transfer, which also determines what happens to the assets on the destination chain."] # [doc = "- `weight_limit`: The remote-side weight limit, if any, for the XCM fee purchase."] transfer_assets_using_type_and_then { dest : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , assets : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedAssets > , assets_transfer_type : :: subxt :: alloc :: boxed :: Box < runtime_types :: staging_xcm_executor :: traits :: asset_transfer :: TransferType > , remote_fees_id : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedAssetId > , fees_transfer_type : :: subxt :: alloc :: boxed :: Box < runtime_types :: staging_xcm_executor :: traits :: asset_transfer :: TransferType > , custom_xcm_on_dest : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedXcm > , weight_limit : runtime_types :: xcm :: v3 :: WeightLimit , } , # [codec (index = 14)] # [doc = "Authorize another `aliaser` location to alias into the local `origin` making this call."] # [doc = "The `aliaser` is only authorized until the provided `expiry` block number."] # [doc = "The call can also be used for a previously authorized alias in order to update its"] # [doc = "`expiry` block number."] # [doc = ""] # [doc = "Usually useful to allow your local account to be aliased into from a remote location"] # [doc = "also under your control (like your account on another chain)."] # [doc = ""] # [doc = "WARNING: make sure the caller `origin` (you) trusts the `aliaser` location to act in"] # [doc = "their/your name. Once authorized using this call, the `aliaser` can freely impersonate"] # [doc = "`origin` in XCM programs executed on the local chain."] add_authorized_alias { aliaser : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , expires : :: core :: option :: Option < :: core :: primitive :: u64 > , } , # [codec (index = 15)] # [doc = "Remove a previously authorized `aliaser` from the list of locations that can alias into"] # [doc = "the local `origin` making this call."] remove_authorized_alias { aliaser : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , } , # [codec (index = 16)] # [doc = "Remove all previously authorized `aliaser`s that can alias into the local `origin`"] # [doc = "making this call."] remove_all_authorized_aliases , }
+                    # [codec (index = 0)] send { dest : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , message : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedXcm > , } , # [codec (index = 1)] # [doc = "Teleport some assets from the local chain to some destination chain."] # [doc = ""] # [doc = "**This function is deprecated: Use `limited_teleport_assets` instead.**"] # [doc = ""] # [doc = "Fee payment on the destination side is made from the asset in the `assets` vector of"] # [doc = "index `fee_asset_item`. The weight limit for fees is not provided and thus is unlimited,"] # [doc = "with all fees taken as needed from the asset."] # [doc = ""] # [doc = "- `origin`: Must be capable of withdrawing the `assets` and executing XCM."] # [doc = "- `dest`: Destination context for the assets. Will typically be `[Parent,"] # [doc = "  Parachain(..)]` to send from parachain to parachain, or `[Parachain(..)]` to send from"] # [doc = "  relay to parachain."] # [doc = "- `beneficiary`: A beneficiary location for the assets in the context of `dest`. Will"] # [doc = "  generally be an `AccountId32` value."] # [doc = "- `assets`: The assets to be withdrawn. This should include the assets used to pay the"] # [doc = "  fee on the `dest` chain."] # [doc = "- `fee_asset_item`: The index into `assets` of the item which should be used to pay"] # [doc = "  fees."] teleport_assets { dest : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , beneficiary : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , assets : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedAssets > , fee_asset_item : :: core :: primitive :: u32 , } , # [codec (index = 2)] # [doc = "Transfer some assets from the local chain to the destination chain through their local,"] # [doc = "destination or remote reserve."] # [doc = ""] # [doc = "`assets` must have same reserve location and may not be teleportable to `dest`."] # [doc = " - `assets` have local reserve: transfer assets to sovereign account of destination"] # [doc = "   chain and forward a notification XCM to `dest` to mint and deposit reserve-based"] # [doc = "   assets to `beneficiary`."] # [doc = " - `assets` have destination reserve: burn local assets and forward a notification to"] # [doc = "   `dest` chain to withdraw the reserve assets from this chain's sovereign account and"] # [doc = "   deposit them to `beneficiary`."] # [doc = " - `assets` have remote reserve: burn local assets, forward XCM to reserve chain to move"] # [doc = "   reserves from this chain's SA to `dest` chain's SA, and forward another XCM to `dest`"] # [doc = "   to mint and deposit reserve-based assets to `beneficiary`."] # [doc = ""] # [doc = "**This function is deprecated: Use `limited_reserve_transfer_assets` instead.**"] # [doc = ""] # [doc = "Fee payment on the destination side is made from the asset in the `assets` vector of"] # [doc = "index `fee_asset_item`. The weight limit for fees is not provided and thus is unlimited,"] # [doc = "with all fees taken as needed from the asset."] # [doc = ""] # [doc = "- `origin`: Must be capable of withdrawing the `assets` and executing XCM."] # [doc = "- `dest`: Destination context for the assets. Will typically be `[Parent,"] # [doc = "  Parachain(..)]` to send from parachain to parachain, or `[Parachain(..)]` to send from"] # [doc = "  relay to parachain."] # [doc = "- `beneficiary`: A beneficiary location for the assets in the context of `dest`. Will"] # [doc = "  generally be an `AccountId32` value."] # [doc = "- `assets`: The assets to be withdrawn. This should include the assets used to pay the"] # [doc = "  fee on the `dest` (and possibly reserve) chains."] # [doc = "- `fee_asset_item`: The index into `assets` of the item which should be used to pay"] # [doc = "  fees."] reserve_transfer_assets { dest : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , beneficiary : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , assets : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedAssets > , fee_asset_item : :: core :: primitive :: u32 , } , # [codec (index = 3)] # [doc = "Execute an XCM message from a local, signed, origin."] # [doc = ""] # [doc = "An event is deposited indicating whether `msg` could be executed completely or only"] # [doc = "partially."] # [doc = ""] # [doc = "No more than `max_weight` will be used in its attempted execution. If this is less than"] # [doc = "the maximum amount of weight that the message could take to be executed, then no"] # [doc = "execution attempt will be made."] execute { message : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedXcm > , max_weight : runtime_types :: sp_weights :: weight_v2 :: Weight , } , # [codec (index = 4)] # [doc = "Extoll that a particular destination can be communicated with through a particular"] # [doc = "version of XCM."] # [doc = ""] # [doc = "- `origin`: Must be an origin specified by AdminOrigin."] # [doc = "- `location`: The destination that is being described."] # [doc = "- `xcm_version`: The latest version of XCM that `location` supports."] force_xcm_version { location : :: subxt :: alloc :: boxed :: Box < runtime_types :: staging_xcm :: v5 :: location :: Location > , version : :: core :: primitive :: u32 , } , # [codec (index = 5)] # [doc = "Set a safe XCM version (the version that XCM should be encoded with if the most recent"] # [doc = "version a destination can accept is unknown)."] # [doc = ""] # [doc = "- `origin`: Must be an origin specified by AdminOrigin."] # [doc = "- `maybe_xcm_version`: The default XCM encoding version, or `None` to disable."] force_default_xcm_version { maybe_xcm_version : :: core :: option :: Option < :: core :: primitive :: u32 > , } , # [codec (index = 6)] # [doc = "Ask a location to notify us regarding their XCM version and any changes to it."] # [doc = ""] # [doc = "- `origin`: Must be an origin specified by AdminOrigin."] # [doc = "- `location`: The location to which we should subscribe for XCM version notifications."] force_subscribe_version_notify { location : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , } , # [codec (index = 7)] # [doc = "Require that a particular destination should no longer notify us regarding any XCM"] # [doc = "version changes."] # [doc = ""] # [doc = "- `origin`: Must be an origin specified by AdminOrigin."] # [doc = "- `location`: The location to which we are currently subscribed for XCM version"] # [doc = "  notifications which we no longer desire."] force_unsubscribe_version_notify { location : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , } , # [codec (index = 8)] # [doc = "Transfer some assets from the local chain to the destination chain through their local,"] # [doc = "destination or remote reserve."] # [doc = ""] # [doc = "`assets` must have same reserve location and may not be teleportable to `dest`."] # [doc = " - `assets` have local reserve: transfer assets to sovereign account of destination"] # [doc = "   chain and forward a notification XCM to `dest` to mint and deposit reserve-based"] # [doc = "   assets to `beneficiary`."] # [doc = " - `assets` have destination reserve: burn local assets and forward a notification to"] # [doc = "   `dest` chain to withdraw the reserve assets from this chain's sovereign account and"] # [doc = "   deposit them to `beneficiary`."] # [doc = " - `assets` have remote reserve: burn local assets, forward XCM to reserve chain to move"] # [doc = "   reserves from this chain's SA to `dest` chain's SA, and forward another XCM to `dest`"] # [doc = "   to mint and deposit reserve-based assets to `beneficiary`."] # [doc = ""] # [doc = "Fee payment on the destination side is made from the asset in the `assets` vector of"] # [doc = "index `fee_asset_item`, up to enough to pay for `weight_limit` of weight. If more weight"] # [doc = "is needed than `weight_limit`, then the operation will fail and the sent assets may be"] # [doc = "at risk."] # [doc = ""] # [doc = "- `origin`: Must be capable of withdrawing the `assets` and executing XCM."] # [doc = "- `dest`: Destination context for the assets. Will typically be `[Parent,"] # [doc = "  Parachain(..)]` to send from parachain to parachain, or `[Parachain(..)]` to send from"] # [doc = "  relay to parachain."] # [doc = "- `beneficiary`: A beneficiary location for the assets in the context of `dest`. Will"] # [doc = "  generally be an `AccountId32` value."] # [doc = "- `assets`: The assets to be withdrawn. This should include the assets used to pay the"] # [doc = "  fee on the `dest` (and possibly reserve) chains."] # [doc = "- `fee_asset_item`: The index into `assets` of the item which should be used to pay"] # [doc = "  fees."] # [doc = "- `weight_limit`: The remote-side weight limit, if any, for the XCM fee purchase."] limited_reserve_transfer_assets { dest : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , beneficiary : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , assets : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedAssets > , fee_asset_item : :: core :: primitive :: u32 , weight_limit : runtime_types :: xcm :: v3 :: WeightLimit , } , # [codec (index = 9)] # [doc = "Teleport some assets from the local chain to some destination chain."] # [doc = ""] # [doc = "Fee payment on the destination side is made from the asset in the `assets` vector of"] # [doc = "index `fee_asset_item`, up to enough to pay for `weight_limit` of weight. If more weight"] # [doc = "is needed than `weight_limit`, then the operation will fail and the sent assets may be"] # [doc = "at risk."] # [doc = ""] # [doc = "- `origin`: Must be capable of withdrawing the `assets` and executing XCM."] # [doc = "- `dest`: Destination context for the assets. Will typically be `[Parent,"] # [doc = "  Parachain(..)]` to send from parachain to parachain, or `[Parachain(..)]` to send from"] # [doc = "  relay to parachain."] # [doc = "- `beneficiary`: A beneficiary location for the assets in the context of `dest`. Will"] # [doc = "  generally be an `AccountId32` value."] # [doc = "- `assets`: The assets to be withdrawn. This should include the assets used to pay the"] # [doc = "  fee on the `dest` chain."] # [doc = "- `fee_asset_item`: The index into `assets` of the item which should be used to pay"] # [doc = "  fees."] # [doc = "- `weight_limit`: The remote-side weight limit, if any, for the XCM fee purchase."] limited_teleport_assets { dest : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , beneficiary : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , assets : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedAssets > , fee_asset_item : :: core :: primitive :: u32 , weight_limit : runtime_types :: xcm :: v3 :: WeightLimit , } , # [codec (index = 10)] # [doc = "Set or unset the global suspension state of the XCM executor."] # [doc = ""] # [doc = "- `origin`: Must be an origin specified by AdminOrigin."] # [doc = "- `suspended`: `true` to suspend, `false` to resume."] force_suspension { suspended : :: core :: primitive :: bool , } , # [codec (index = 11)] # [doc = "Transfer some assets from the local chain to the destination chain through their local,"] # [doc = "destination or remote reserve, or through teleports."] # [doc = ""] # [doc = "Fee payment on the destination side is made from the asset in the `assets` vector of"] # [doc = "index `fee_asset_item` (hence referred to as `fees`), up to enough to pay for"] # [doc = "`weight_limit` of weight. If more weight is needed than `weight_limit`, then the"] # [doc = "operation will fail and the sent assets may be at risk."] # [doc = ""] # [doc = "`assets` (excluding `fees`) must have same reserve location or otherwise be teleportable"] # [doc = "to `dest`, no limitations imposed on `fees`."] # [doc = " - for local reserve: transfer assets to sovereign account of destination chain and"] # [doc = "   forward a notification XCM to `dest` to mint and deposit reserve-based assets to"] # [doc = "   `beneficiary`."] # [doc = " - for destination reserve: burn local assets and forward a notification to `dest` chain"] # [doc = "   to withdraw the reserve assets from this chain's sovereign account and deposit them"] # [doc = "   to `beneficiary`."] # [doc = " - for remote reserve: burn local assets, forward XCM to reserve chain to move reserves"] # [doc = "   from this chain's SA to `dest` chain's SA, and forward another XCM to `dest` to mint"] # [doc = "   and deposit reserve-based assets to `beneficiary`."] # [doc = " - for teleports: burn local assets and forward XCM to `dest` chain to mint/teleport"] # [doc = "   assets and deposit them to `beneficiary`."] # [doc = ""] # [doc = "- `origin`: Must be capable of withdrawing the `assets` and executing XCM."] # [doc = "- `dest`: Destination context for the assets. Will typically be `X2(Parent,"] # [doc = "  Parachain(..))` to send from parachain to parachain, or `X1(Parachain(..))` to send"] # [doc = "  from relay to parachain."] # [doc = "- `beneficiary`: A beneficiary location for the assets in the context of `dest`. Will"] # [doc = "  generally be an `AccountId32` value."] # [doc = "- `assets`: The assets to be withdrawn. This should include the assets used to pay the"] # [doc = "  fee on the `dest` (and possibly reserve) chains."] # [doc = "- `fee_asset_item`: The index into `assets` of the item which should be used to pay"] # [doc = "  fees."] # [doc = "- `weight_limit`: The remote-side weight limit, if any, for the XCM fee purchase."] transfer_assets { dest : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , beneficiary : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , assets : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedAssets > , fee_asset_item : :: core :: primitive :: u32 , weight_limit : runtime_types :: xcm :: v3 :: WeightLimit , } , # [codec (index = 12)] # [doc = "Claims assets trapped on this pallet because of leftover assets during XCM execution."] # [doc = ""] # [doc = "- `origin`: Anyone can call this extrinsic."] # [doc = "- `assets`: The assets to claim. Use the version to specify what version was the latest"] # [doc = "  when they were trapped. Legacy traps (see below) can only be claimed with the exact"] # [doc = "  assets that were trapped."] # [doc = "- `beneficiary`: The location/account where the claimed assets will be deposited."] # [doc = ""] # [doc = "This also claims traps made before trapped assets were held by the trap account (see"] # [doc = "[`LegacyAssetTraps`]). Those are deprecated and will be removed by December 2027,"] # [doc = "together with any assets still unclaimed in them."] # [doc = ""] # [doc = "The weight of this call is linear in the number of assets claimed."] claim_assets { assets : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedAssets > , beneficiary : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , } , # [codec (index = 13)] # [doc = "Transfer assets from the local chain to the destination chain using explicit transfer"] # [doc = "types for assets and fees."] # [doc = ""] # [doc = "`assets` must have same reserve location or may be teleportable to `dest`. Caller must"] # [doc = "provide the `assets_transfer_type` to be used for `assets`:"] # [doc = " - `TransferType::LocalReserve`: transfer assets to sovereign account of destination"] # [doc = "   chain and forward a notification XCM to `dest` to mint and deposit reserve-based"] # [doc = "   assets to `beneficiary`."] # [doc = " - `TransferType::DestinationReserve`: burn local assets and forward a notification to"] # [doc = "   `dest` chain to withdraw the reserve assets from this chain's sovereign account and"] # [doc = "   deposit them to `beneficiary`."] # [doc = " - `TransferType::RemoteReserve(reserve)`: burn local assets, forward XCM to `reserve`"] # [doc = "   chain to move reserves from this chain's SA to `dest` chain's SA, and forward another"] # [doc = "   XCM to `dest` to mint and deposit reserve-based assets to `beneficiary`. Typically"] # [doc = "   the remote `reserve` is Asset Hub."] # [doc = " - `TransferType::Teleport`: burn local assets and forward XCM to `dest` chain to"] # [doc = "   mint/teleport assets and deposit them to `beneficiary`."] # [doc = ""] # [doc = "On the destination chain, as well as any intermediary hops, `BuyExecution` is used to"] # [doc = "buy execution using transferred `assets` identified by `remote_fees_id`."] # [doc = "Make sure enough of the specified `remote_fees_id` asset is included in the given list"] # [doc = "of `assets`. `remote_fees_id` should be enough to pay for `weight_limit`. If more weight"] # [doc = "is needed than `weight_limit`, then the operation will fail and the sent assets may be"] # [doc = "at risk."] # [doc = ""] # [doc = "`remote_fees_id` may use different transfer type than rest of `assets` and can be"] # [doc = "specified through `fees_transfer_type`."] # [doc = ""] # [doc = "The caller needs to specify what should happen to the transferred assets once they reach"] # [doc = "the `dest` chain. This is done through the `custom_xcm_on_dest` parameter, which"] # [doc = "contains the instructions to execute on `dest` as a final step."] # [doc = "  This is usually as simple as:"] # [doc = "  `Xcm(vec![DepositAsset { assets: Wild(AllCounted(assets.len())), beneficiary }])`,"] # [doc = "  but could be something more exotic like sending the `assets` even further."] # [doc = ""] # [doc = "- `origin`: Must be capable of withdrawing the `assets` and executing XCM."] # [doc = "- `dest`: Destination context for the assets. Will typically be `[Parent,"] # [doc = "  Parachain(..)]` to send from parachain to parachain, or `[Parachain(..)]` to send from"] # [doc = "  relay to parachain, or `(parents: 2, (GlobalConsensus(..), ..))` to send from"] # [doc = "  parachain across a bridge to another ecosystem destination."] # [doc = "- `assets`: The assets to be withdrawn. This should include the assets used to pay the"] # [doc = "  fee on the `dest` (and possibly reserve) chains."] # [doc = "- `assets_transfer_type`: The XCM `TransferType` used to transfer the `assets`."] # [doc = "- `remote_fees_id`: One of the included `assets` to be used to pay fees."] # [doc = "- `fees_transfer_type`: The XCM `TransferType` used to transfer the `fees` assets."] # [doc = "- `custom_xcm_on_dest`: The XCM to be executed on `dest` chain as the last step of the"] # [doc = "  transfer, which also determines what happens to the assets on the destination chain."] # [doc = "- `weight_limit`: The remote-side weight limit, if any, for the XCM fee purchase."] transfer_assets_using_type_and_then { dest : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , assets : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedAssets > , assets_transfer_type : :: subxt :: alloc :: boxed :: Box < runtime_types :: staging_xcm_executor :: traits :: asset_transfer :: TransferType > , remote_fees_id : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedAssetId > , fees_transfer_type : :: subxt :: alloc :: boxed :: Box < runtime_types :: staging_xcm_executor :: traits :: asset_transfer :: TransferType > , custom_xcm_on_dest : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedXcm > , weight_limit : runtime_types :: xcm :: v3 :: WeightLimit , } , # [codec (index = 14)] # [doc = "Authorize another `aliaser` location to alias into the local `origin` making this call."] # [doc = "The `aliaser` is only authorized until the provided `expiry` block number."] # [doc = "The call can also be used for a previously authorized alias in order to update its"] # [doc = "`expiry` block number."] # [doc = ""] # [doc = "Usually useful to allow your local account to be aliased into from a remote location"] # [doc = "also under your control (like your account on another chain)."] # [doc = ""] # [doc = "WARNING: make sure the caller `origin` (you) trusts the `aliaser` location to act in"] # [doc = "their/your name. Once authorized using this call, the `aliaser` can freely impersonate"] # [doc = "`origin` in XCM programs executed on the local chain."] add_authorized_alias { aliaser : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , expires : :: core :: option :: Option < :: core :: primitive :: u64 > , } , # [codec (index = 15)] # [doc = "Remove a previously authorized `aliaser` from the list of locations that can alias into"] # [doc = "the local `origin` making this call."] remove_authorized_alias { aliaser : :: subxt :: alloc :: boxed :: Box < runtime_types :: xcm :: VersionedLocation > , } , # [codec (index = 16)] # [doc = "Remove all previously authorized `aliaser`s that can alias into the local `origin`"] # [doc = "making this call."] remove_all_authorized_aliases , }
                 #[derive(
                     :: subxt :: ext :: scale_decode :: DecodeAsType,
                     :: subxt :: ext :: scale_encode :: EncodeAsType,
@@ -57936,13 +58612,31 @@ pub mod api {
                     #[doc = "Received query response has been read and removed."]
                     ResponseTaken { query_id: ::core::primitive::u64 },
                     #[codec(index = 13)]
-                    #[doc = "Some assets have been placed in an asset trap."]
+                    #[doc = "Some assets have been placed in an asset trap: they are held by the trap account and"]
+                    #[doc = "claimable by `origin`."]
+                    #[doc = ""]
+                    #[doc = "`hash` is the hash of `origin` and `assets`. It identifies the trap in events only;"]
+                    #[doc = "claims don't need it."]
                     AssetsTrapped {
                         hash: ::subxt::utils::H256,
                         origin: runtime_types::staging_xcm::v5::location::Location,
                         assets: runtime_types::xcm::VersionedAssets,
                     },
                     #[codec(index = 14)]
+                    #[doc = "The trap account could not receive this `asset`, so it was burned instead of being held"]
+                    #[doc = "in it. It is still recorded as trapped for `origin`, and doesn't block claiming the"]
+                    #[doc = "other assets trapped with it."]
+                    #[doc = ""]
+                    #[doc = "It becomes claimable once the trap account is funded with the asset, by the asset's"]
+                    #[doc = "issuer or through governance. Use this event as evidence. `hash` is the hash of"]
+                    #[doc = "`origin` and `asset` alone, for events only."]
+                    AssetsTrapFailed {
+                        hash: ::subxt::utils::H256,
+                        origin: runtime_types::staging_xcm::v5::location::Location,
+                        asset: runtime_types::staging_xcm::v5::asset::Asset,
+                        error: runtime_types::xcm::v5::traits::Error,
+                    },
+                    #[codec(index = 15)]
                     #[doc = "An XCM version change notification message has been attempted to be sent."]
                     #[doc = ""]
                     #[doc = "The cost of sending it (borne by the chain) is included."]
@@ -57952,14 +58646,14 @@ pub mod api {
                         cost: runtime_types::staging_xcm::v5::asset::Assets,
                         message_id: [::core::primitive::u8; 32usize],
                     },
-                    #[codec(index = 15)]
+                    #[codec(index = 16)]
                     #[doc = "The supported version of a location has been changed. This might be through an"]
                     #[doc = "automatic notification or a manual intervention."]
                     SupportedVersionChanged {
                         location: runtime_types::staging_xcm::v5::location::Location,
                         version: ::core::primitive::u32,
                     },
-                    #[codec(index = 16)]
+                    #[codec(index = 17)]
                     #[doc = "A given location which had a version change subscription was dropped owing to an error"]
                     #[doc = "sending the notification to it."]
                     NotifyTargetSendFail {
@@ -57967,14 +58661,14 @@ pub mod api {
                         query_id: ::core::primitive::u64,
                         error: runtime_types::xcm::v5::traits::Error,
                     },
-                    #[codec(index = 17)]
+                    #[codec(index = 18)]
                     #[doc = "A given location which had a version change subscription was dropped owing to an error"]
                     #[doc = "migrating the location to our new XCM format."]
                     NotifyTargetMigrationFail {
                         location: runtime_types::xcm::VersionedLocation,
                         query_id: ::core::primitive::u64,
                     },
-                    #[codec(index = 18)]
+                    #[codec(index = 19)]
                     #[doc = "Expected query response has been received but the expected querier location placed in"]
                     #[doc = "storage by this runtime previously cannot be decoded. The query remains registered."]
                     #[doc = ""]
@@ -57986,7 +58680,7 @@ pub mod api {
                         origin: runtime_types::staging_xcm::v5::location::Location,
                         query_id: ::core::primitive::u64,
                     },
-                    #[codec(index = 19)]
+                    #[codec(index = 20)]
                     #[doc = "Expected query response has been received but the querier location of the response does"]
                     #[doc = "not match the expected. The query remains registered for a later, valid, response to"]
                     #[doc = "be received and acted upon."]
@@ -57998,7 +58692,7 @@ pub mod api {
                             runtime_types::staging_xcm::v5::location::Location,
                         >,
                     },
-                    #[codec(index = 20)]
+                    #[codec(index = 21)]
                     #[doc = "A remote has requested XCM version change notification from us and we have honored it."]
                     #[doc = "A version information message is sent to them and its cost is included."]
                     VersionNotifyStarted {
@@ -58006,14 +58700,14 @@ pub mod api {
                         cost: runtime_types::staging_xcm::v5::asset::Assets,
                         message_id: [::core::primitive::u8; 32usize],
                     },
-                    #[codec(index = 21)]
+                    #[codec(index = 22)]
                     #[doc = "We have requested that a remote chain send us XCM version change notifications."]
                     VersionNotifyRequested {
                         destination: runtime_types::staging_xcm::v5::location::Location,
                         cost: runtime_types::staging_xcm::v5::asset::Assets,
                         message_id: [::core::primitive::u8; 32usize],
                     },
-                    #[codec(index = 22)]
+                    #[codec(index = 23)]
                     #[doc = "We have requested that a remote chain stops sending us XCM version change"]
                     #[doc = "notifications."]
                     VersionNotifyUnrequested {
@@ -58021,23 +58715,24 @@ pub mod api {
                         cost: runtime_types::staging_xcm::v5::asset::Assets,
                         message_id: [::core::primitive::u8; 32usize],
                     },
-                    #[codec(index = 23)]
+                    #[codec(index = 24)]
                     #[doc = "Fees were paid from a location for an operation (often for using `SendXcm`)."]
                     FeesPaid {
                         paying: runtime_types::staging_xcm::v5::location::Location,
                         fees: runtime_types::staging_xcm::v5::asset::Assets,
                     },
-                    #[codec(index = 24)]
-                    #[doc = "Some assets have been claimed from an asset trap"]
+                    #[codec(index = 25)]
+                    #[doc = "Some assets have been claimed from an asset trap. `hash` is the hash of `origin` and"]
+                    #[doc = "`assets`, for events only."]
                     AssetsClaimed {
                         hash: ::subxt::utils::H256,
                         origin: runtime_types::staging_xcm::v5::location::Location,
                         assets: runtime_types::xcm::VersionedAssets,
                     },
-                    #[codec(index = 25)]
+                    #[codec(index = 26)]
                     #[doc = "A XCM version migration finished."]
                     VersionMigrationFinished { version: ::core::primitive::u32 },
-                    #[codec(index = 26)]
+                    #[codec(index = 27)]
                     #[doc = "An `aliaser` location was authorized by `target` to alias it, authorization valid until"]
                     #[doc = "`expiry` block number."]
                     AliasAuthorized {
@@ -58045,13 +58740,13 @@ pub mod api {
                         target: runtime_types::staging_xcm::v5::location::Location,
                         expiry: ::core::option::Option<::core::primitive::u64>,
                     },
-                    #[codec(index = 27)]
+                    #[codec(index = 28)]
                     #[doc = "`target` removed alias authorization for `aliaser`."]
                     AliasAuthorizationRemoved {
                         aliaser: runtime_types::staging_xcm::v5::location::Location,
                         target: runtime_types::staging_xcm::v5::location::Location,
                     },
-                    #[codec(index = 28)]
+                    #[codec(index = 29)]
                     #[doc = "`target` removed all alias authorizations."]
                     AliasesAuthorizationsRemoved {
                         target: runtime_types::staging_xcm::v5::location::Location,
@@ -58499,6 +59194,17 @@ pub mod api {
                         #[codec(index = 1)]
                         AgainstValid,
                     }
+                }
+                pub mod speculative {
+                    use super::runtime_types;
+                    #[derive(
+                        :: subxt :: ext :: scale_decode :: DecodeAsType,
+                        :: subxt :: ext :: scale_encode :: EncodeAsType,
+                        Debug,
+                    )]
+                    #[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+                    #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+                    pub struct StreamsRoot(pub ::subxt::utils::H256);
                 }
                 pub mod validator_app {
                     use super::runtime_types;
@@ -59943,7 +60649,7 @@ pub mod api {
                     #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
                     #[doc = "Contains a variant per dispatchable extrinsic that this pallet has."]
                     pub enum Call {
-                        # [codec (index = 0)] # [doc = "Register head data and validation code for a reserved Para Id."] # [doc = ""] # [doc = "## Arguments"] # [doc = "- `origin`: Must be called by a `Signed` origin."] # [doc = "- `id`: The para ID. Must be owned/managed by the `origin` signing account."] # [doc = "- `genesis_head`: The genesis head data of the parachain/thread."] # [doc = "- `validation_code`: The initial validation code of the parachain/thread."] # [doc = ""] # [doc = "## Deposits/Fees"] # [doc = "The account with the originating signature must reserve a deposit."] # [doc = ""] # [doc = "The deposit is required to cover the costs associated with storing the genesis head"] # [doc = "data and the validation code."] # [doc = "This accounts for the potential to store validation code of a size up to the"] # [doc = "`max_code_size`, as defined in the configuration pallet"] # [doc = ""] # [doc = "Anything already reserved previously for this para ID is accounted for."] # [doc = ""] # [doc = "## Events"] # [doc = "The `Registered` event is emitted in case of success."] register { id : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , genesis_head : runtime_types :: polkadot_parachain_primitives :: primitives :: HeadData , validation_code : runtime_types :: polkadot_parachain_primitives :: primitives :: ValidationCode , } , # [codec (index = 1)] # [doc = "Force the registration of a Para Id on the relay chain."] # [doc = ""] # [doc = "This function must be called by a Root origin."] # [doc = ""] # [doc = "The deposit taken can be specified for this registration. Any `ParaId`"] # [doc = "can be registered, including sub-1000 IDs which are System Parachains."] force_register { who : :: subxt :: utils :: AccountId32 , deposit : :: core :: primitive :: u128 , id : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , genesis_head : runtime_types :: polkadot_parachain_primitives :: primitives :: HeadData , validation_code : runtime_types :: polkadot_parachain_primitives :: primitives :: ValidationCode , } , # [codec (index = 2)] # [doc = "Deregister a Para Id, freeing all data and returning any deposit."] # [doc = ""] # [doc = "The caller must be Root, the `para` owner, or the `para` itself. The para must be an"] # [doc = "on-demand parachain."] deregister { id : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , } , # [codec (index = 3)] # [doc = "Swap a lease holding parachain with another parachain, either on-demand or lease"] # [doc = "holding."] # [doc = ""] # [doc = "The origin must be Root, the `para` owner, or the `para` itself."] # [doc = ""] # [doc = "The swap will happen only if there is already an opposite swap pending. If there is not,"] # [doc = "the swap will be stored in the pending swaps map, ready for a later confirmatory swap."] # [doc = ""] # [doc = "The `ParaId`s remain mapped to the same head data and code so external code can rely on"] # [doc = "`ParaId` to be a long-term identifier of a notional \"parachain\". However, their"] # [doc = "scheduling info (i.e. whether they're an on-demand parachain or lease holding"] # [doc = "parachain), auction information and the auction deposit are switched."] swap { id : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , other : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , } , # [codec (index = 4)] # [doc = "Remove a manager lock from a para. This will allow the manager of a"] # [doc = "previously locked para to deregister or swap a para without using governance."] # [doc = ""] # [doc = "Can only be called by the Root origin or the parachain."] remove_lock { para : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , } , # [codec (index = 5)] # [doc = "Reserve a Para Id on the relay chain."] # [doc = ""] # [doc = "This function will reserve a new Para Id to be owned/managed by the origin account."] # [doc = "The origin account is able to register head data and validation code using `register` to"] # [doc = "create an on-demand parachain. Using the Slots pallet, an on-demand parachain can then"] # [doc = "be upgraded to a lease holding parachain."] # [doc = ""] # [doc = "## Arguments"] # [doc = "- `origin`: Must be called by a `Signed` origin. Becomes the manager/owner of the new"] # [doc = "  para ID."] # [doc = ""] # [doc = "## Deposits/Fees"] # [doc = "The origin must reserve a deposit of `ParaDeposit` for the registration."] # [doc = ""] # [doc = "## Events"] # [doc = "The `Reserved` event is emitted in case of success, which provides the ID reserved for"] # [doc = "use."] reserve , # [codec (index = 6)] # [doc = "Add a manager lock from a para. This will prevent the manager of a"] # [doc = "para to deregister or swap a para."] # [doc = ""] # [doc = "Can be called by Root, the parachain, or the parachain manager if the parachain is"] # [doc = "unlocked."] add_lock { para : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , } , # [codec (index = 7)] # [doc = "Schedule a parachain upgrade."] # [doc = ""] # [doc = "This will kick off a check of `new_code` by all validators. After the majority of the"] # [doc = "validators have reported on the validity of the code, the code will either be enacted"] # [doc = "or the upgrade will be rejected. If the code will be enacted, the current code of the"] # [doc = "parachain will be overwritten directly. This means that any PoV will be checked by this"] # [doc = "new code. The parachain itself will not be informed explicitly that the validation code"] # [doc = "has changed."] # [doc = ""] # [doc = "Can be called by Root, the parachain, or the parachain manager if the parachain is"] # [doc = "unlocked."] schedule_code_upgrade { para : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , new_code : runtime_types :: polkadot_parachain_primitives :: primitives :: ValidationCode , } , # [codec (index = 8)] # [doc = "Set the parachain's current head."] # [doc = ""] # [doc = "Can be called by Root, the parachain, or the parachain manager if the parachain is"] # [doc = "unlocked."] set_current_head { para : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , new_head : runtime_types :: polkadot_parachain_primitives :: primitives :: HeadData , } , }
+                        # [codec (index = 0)] # [doc = "Register head data and validation code for a reserved Para Id."] # [doc = ""] # [doc = "## Arguments"] # [doc = "- `origin`: Must be called by a `Signed` origin."] # [doc = "- `id`: The para ID. Must be owned/managed by the `origin` signing account."] # [doc = "- `genesis_head`: The genesis head data of the parachain/thread."] # [doc = "- `validation_code`: The initial validation code of the parachain/thread."] # [doc = ""] # [doc = "## Deposits/Fees"] # [doc = "The account with the originating signature must reserve a deposit."] # [doc = ""] # [doc = "The deposit is required to cover the costs associated with storing the genesis head"] # [doc = "data and the validation code."] # [doc = "This accounts for the potential to store validation code of a size up to the"] # [doc = "`max_code_size`, as defined in the configuration pallet"] # [doc = ""] # [doc = "Anything already reserved previously for this para ID is accounted for."] # [doc = ""] # [doc = "## Events"] # [doc = "The `Registered` event is emitted in case of success."] register { id : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , genesis_head : runtime_types :: polkadot_parachain_primitives :: primitives :: HeadData , validation_code : runtime_types :: polkadot_parachain_primitives :: primitives :: ValidationCode , } , # [codec (index = 1)] # [doc = "Force the registration of a Para Id on the relay chain."] # [doc = ""] # [doc = "This function must be called by a Root origin."] # [doc = ""] # [doc = "The deposit taken can be specified for this registration. Any `ParaId`"] # [doc = "can be registered, including sub-1000 IDs which are System Parachains."] # [doc = ""] # [doc = "Deprecated where registration runs through `pallet-registrar-para`: use its"] # [doc = "`force_register` there, since a para registered here is unknown to that pallet."] force_register { who : :: subxt :: utils :: AccountId32 , deposit : :: core :: primitive :: u128 , id : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , genesis_head : runtime_types :: polkadot_parachain_primitives :: primitives :: HeadData , validation_code : runtime_types :: polkadot_parachain_primitives :: primitives :: ValidationCode , } , # [codec (index = 2)] # [doc = "Deregister a Para Id, freeing all data and returning any deposit."] # [doc = ""] # [doc = "The caller must be Root, the `para` owner, or the `para` itself. The para must be an"] # [doc = "on-demand parachain. It is scheduled for offboarding and the deposit is only returned"] # [doc = "when Root or the manager calls this again once the para is offboarded, even if the para"] # [doc = "is locked."] deregister { id : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , } , # [codec (index = 3)] # [doc = "Swap a lease holding parachain with another parachain, either on-demand or lease"] # [doc = "holding."] # [doc = ""] # [doc = "The origin must be Root, the `para` owner, or the `para` itself."] # [doc = ""] # [doc = "The swap will happen only if there is already an opposite swap pending. If there is not,"] # [doc = "the swap will be stored in the pending swaps map, ready for a later confirmatory swap."] # [doc = ""] # [doc = "The `ParaId`s remain mapped to the same head data and code so external code can rely on"] # [doc = "`ParaId` to be a long-term identifier of a notional \"parachain\". However, their"] # [doc = "scheduling info (i.e. whether they're an on-demand parachain or lease holding"] # [doc = "parachain), auction information and the auction deposit are switched."] swap { id : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , other : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , } , # [codec (index = 4)] # [doc = "Remove a manager lock from a para. This will allow the manager of a"] # [doc = "previously locked para to deregister or swap a para without using governance."] # [doc = ""] # [doc = "Can only be called by the Root origin or the parachain."] remove_lock { para : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , } , # [codec (index = 5)] # [doc = "Reserve a Para Id on the relay chain."] # [doc = ""] # [doc = "This function will reserve a new Para Id to be owned/managed by the origin account."] # [doc = "The origin account is able to register head data and validation code using `register` to"] # [doc = "create an on-demand parachain. Using the Slots pallet, an on-demand parachain can then"] # [doc = "be upgraded to a lease holding parachain."] # [doc = ""] # [doc = "## Arguments"] # [doc = "- `origin`: Must be called by a `Signed` origin. Becomes the manager/owner of the new"] # [doc = "  para ID."] # [doc = ""] # [doc = "## Deposits/Fees"] # [doc = "The origin must reserve a deposit of `ParaDeposit` for the registration."] # [doc = ""] # [doc = "## Events"] # [doc = "The `Reserved` event is emitted in case of success, which provides the ID reserved for"] # [doc = "use."] reserve , # [codec (index = 6)] # [doc = "Add a manager lock from a para. This will prevent the manager of a"] # [doc = "para to deregister or swap a para."] # [doc = ""] # [doc = "Can be called by Root, the parachain, or the parachain manager if the parachain is"] # [doc = "unlocked."] add_lock { para : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , } , # [codec (index = 7)] # [doc = "Schedule a parachain upgrade."] # [doc = ""] # [doc = "This will kick off a check of `new_code` by all validators. After the majority of the"] # [doc = "validators have reported on the validity of the code, the code will either be enacted"] # [doc = "or the upgrade will be rejected. If the code will be enacted, the current code of the"] # [doc = "parachain will be overwritten directly. This means that any PoV will be checked by this"] # [doc = "new code. The parachain itself will not be informed explicitly that the validation code"] # [doc = "has changed."] # [doc = ""] # [doc = "Can be called by Root, the parachain, or the parachain manager if the parachain is"] # [doc = "unlocked."] schedule_code_upgrade { para : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , new_code : runtime_types :: polkadot_parachain_primitives :: primitives :: ValidationCode , } , # [codec (index = 8)] # [doc = "Set the parachain's current head."] # [doc = ""] # [doc = "Can be called by Root, the parachain, or the parachain manager if the parachain is"] # [doc = "unlocked."] set_current_head { para : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , new_head : runtime_types :: polkadot_parachain_primitives :: primitives :: HeadData , } , }
                     #[derive(
                         :: subxt :: ext :: scale_decode :: DecodeAsType,
                         :: subxt :: ext :: scale_encode :: EncodeAsType,
@@ -59997,6 +60703,9 @@ pub mod api {
                         #[doc = "Cannot perform a parachain slot / lifecycle swap. Check that the state of both paras"]
                         #[doc = "are correct for the swap to work."]
                         CannotSwap,
+                        #[codec(index = 14)]
+                        #[doc = "The operation is scaffolded but not implemented yet."]
+                        NotImplemented,
                     }
                     #[derive(
                         :: subxt :: ext :: scale_decode :: DecodeAsType,
@@ -60092,8 +60801,8 @@ pub mod api {
                         #[codec(index = 5)]
                         #[doc = "Forcefully establish a channel from the sender to the recipient."]
                         #[doc = ""]
-                        #[doc = "This is equivalent to sending an `Hrmp::hrmp_init_open_channel` extrinsic followed by"]
-                        #[doc = "`Hrmp::hrmp_accept_open_channel`."]
+                        #[doc = "This is similar to sending an `Hrmp::hrmp_init_open_channel` extrinsic followed by"]
+                        #[doc = "`Hrmp::hrmp_accept_open_channel` but in one go."]
                         sudo_establish_hrmp_channel {
                             sender: runtime_types::polkadot_parachain_primitives::primitives::Id,
                             recipient: runtime_types::polkadot_parachain_primitives::primitives::Id,
@@ -60333,7 +61042,7 @@ pub mod api {
                     #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
                     #[doc = "Extrinsics to be called by the Coretime chain."]
                     pub enum Call {
-                        # [codec (index = 1)] # [doc = "Request the configuration to be updated with the specified number of cores. Warning:"] # [doc = "Since this only schedules a configuration update, it takes two sessions to come into"] # [doc = "effect."] # [doc = ""] # [doc = "- `origin`: Root or the Coretime Chain"] # [doc = "- `count`: total number of cores"] request_core_count { count : :: core :: primitive :: u16 , } , # [codec (index = 2)] # [doc = "Request to claim the instantaneous coretime sales revenue starting from the block it was"] # [doc = "last claimed until and up to the block specified. The claimed amount value is sent back"] # [doc = "to the Coretime chain in a `notify_revenue` message. At the same time, the amount is"] # [doc = "teleported to the Coretime chain."] request_revenue_at { when : :: core :: primitive :: u32 , } , # [codec (index = 3)] credit_account { who : :: subxt :: utils :: AccountId32 , amount : :: core :: primitive :: u128 , } , # [codec (index = 4)] # [doc = "Receive instructions from the `ExternalBrokerOrigin`, detailing how a specific core is"] # [doc = "to be used."] # [doc = ""] # [doc = "Parameters:"] # [doc = "-`origin`: The `ExternalBrokerOrigin`, assumed to be the coretime chain."] # [doc = "-`core`: The core that should be scheduled."] # [doc = "-`begin`: The starting blockheight of the instruction."] # [doc = "-`assignment`: How the blockspace should be utilised."] # [doc = "-`end_hint`: An optional hint as to when this particular set of instructions will end."] assign_core { core : :: core :: primitive :: u16 , begin : :: core :: primitive :: u32 , assignment : :: subxt :: alloc :: vec :: Vec < (runtime_types :: pallet_broker :: coretime_interface :: CoreAssignment , runtime_types :: polkadot_runtime_parachains :: scheduler :: assigner_coretime :: PartsOf57600 ,) > , end_hint : :: core :: option :: Option < :: core :: primitive :: u32 > , } , }
+                        # [codec (index = 1)] # [doc = "Request the configuration to be updated with the specified number of cores. Warning:"] # [doc = "Since this only schedules a configuration update, it takes two sessions to come into"] # [doc = "effect."] # [doc = ""] # [doc = "- `origin`: Root or the Coretime Chain"] # [doc = "- `count`: total number of cores"] request_core_count { count : :: core :: primitive :: u16 , } , # [codec (index = 2)] # [doc = "Request to claim the instantaneous coretime sales revenue starting from the block it was"] # [doc = "last claimed until and up to the block specified. The claimed amount value is sent back"] # [doc = "to the Coretime chain in a `notify_revenue` message. At the same time, the amount is"] # [doc = "teleported to the Coretime chain."] request_revenue_at { when : :: core :: primitive :: u32 , } , # [codec (index = 3)] credit_account { who : :: subxt :: utils :: AccountId32 , amount : :: core :: primitive :: u128 , } , # [codec (index = 4)] # [doc = "Receive instructions from the `ExternalBrokerOrigin`, detailing how a specific core is"] # [doc = "to be used."] # [doc = ""] # [doc = "Parameters:"] # [doc = "-`origin`: The `ExternalBrokerOrigin`, assumed to be the coretime chain."] # [doc = "-`core`: The core that should be scheduled."] # [doc = "-`begin`: The starting blockheight of the instruction."] # [doc = "-`assignment`: How the blockspace should be utilised."] # [doc = "-`end_hint`: An optional hint as to when this particular set of instructions will end."] assign_core { core : :: core :: primitive :: u16 , begin : :: core :: primitive :: u32 , assignment : :: subxt :: alloc :: vec :: Vec < (runtime_types :: pallet_broker :: coretime_interface :: CoreAssignment , runtime_types :: polkadot_runtime_parachains :: scheduler :: assigner_coretime :: PartsOf57600 ,) > , end_hint : :: core :: option :: Option < :: core :: primitive :: u32 > , } , # [codec (index = 5)] # [doc = "Receive on-demand coretime orders from the `ExternalBrokerOrigin`."] # [doc = ""] # [doc = "Parameters:"] # [doc = "-`origin`: The `ExternalBrokerOrigin`, assumed to be the coretime chain."] # [doc = "-`batch`: The batch of on-demand orders."] queue_on_demand_batch { batch : :: subxt :: alloc :: vec :: Vec < (runtime_types :: polkadot_parachain_primitives :: primitives :: Id , :: core :: primitive :: u32 ,) > , } , }
                     #[derive(
                         :: subxt :: ext :: scale_decode :: DecodeAsType,
                         :: subxt :: ext :: scale_encode :: EncodeAsType,
@@ -60559,6 +61268,22 @@ pub mod api {
             }
             pub mod hrmp {
                 use super::runtime_types;
+                pub mod deposits {
+                    use super::runtime_types;
+                    #[derive(
+                        :: subxt :: ext :: scale_decode :: DecodeAsType,
+                        :: subxt :: ext :: scale_encode :: EncodeAsType,
+                        Debug,
+                    )]
+                    #[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+                    #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+                    pub enum DepositError {
+                        #[codec(index = 0)]
+                        InsufficientFunds,
+                        #[codec(index = 1)]
+                        Other,
+                    }
+                }
                 pub mod pallet {
                     use super::runtime_types;
                     #[derive(
@@ -60570,7 +61295,7 @@ pub mod api {
                     #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
                     #[doc = "Contains a variant per dispatchable extrinsic that this pallet has."]
                     pub enum Call {
-                        # [codec (index = 0)] # [doc = "Initiate opening a channel from a parachain to a given recipient with given channel"] # [doc = "parameters."] # [doc = ""] # [doc = "- `proposed_max_capacity` - specifies how many messages can be in the channel at once."] # [doc = "- `proposed_max_message_size` - specifies the maximum size of the messages."] # [doc = ""] # [doc = "These numbers are a subject to the relay-chain configuration limits."] # [doc = ""] # [doc = "The channel can be opened only after the recipient confirms it and only on a session"] # [doc = "change."] hrmp_init_open_channel { recipient : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , proposed_max_capacity : :: core :: primitive :: u32 , proposed_max_message_size : :: core :: primitive :: u32 , } , # [codec (index = 1)] # [doc = "Accept a pending open channel request from the given sender."] # [doc = ""] # [doc = "The channel will be opened only on the next session boundary."] hrmp_accept_open_channel { sender : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , } , # [codec (index = 2)] # [doc = "Initiate unilateral closing of a channel. The origin must be either the sender or the"] # [doc = "recipient in the channel being closed."] # [doc = ""] # [doc = "The closure can only happen on a session change."] hrmp_close_channel { channel_id : runtime_types :: polkadot_parachain_primitives :: primitives :: HrmpChannelId , } , # [codec (index = 3)] # [doc = "This extrinsic triggers the cleanup of all the HRMP storage items that a para may have."] # [doc = "Normally this happens once per session, but this allows you to trigger the cleanup"] # [doc = "immediately for a specific parachain."] # [doc = ""] # [doc = "Number of inbound and outbound channels for `para` must be provided as witness data."] # [doc = ""] # [doc = "Origin must be the `ChannelManager`."] force_clean_hrmp { para : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , num_inbound : :: core :: primitive :: u32 , num_outbound : :: core :: primitive :: u32 , } , # [codec (index = 4)] # [doc = "Force process HRMP open channel requests."] # [doc = ""] # [doc = "If there are pending HRMP open channel requests, you can use this function to process"] # [doc = "all of those requests immediately."] # [doc = ""] # [doc = "Total number of opening channels must be provided as witness data."] # [doc = ""] # [doc = "Origin must be the `ChannelManager`."] force_process_hrmp_open { channels : :: core :: primitive :: u32 , } , # [codec (index = 5)] # [doc = "Force process HRMP close channel requests."] # [doc = ""] # [doc = "If there are pending HRMP close channel requests, you can use this function to process"] # [doc = "all of those requests immediately."] # [doc = ""] # [doc = "Total number of closing channels must be provided as witness data."] # [doc = ""] # [doc = "Origin must be the `ChannelManager`."] force_process_hrmp_close { channels : :: core :: primitive :: u32 , } , # [codec (index = 6)] # [doc = "This cancels a pending open channel request. It can be canceled by either of the sender"] # [doc = "or the recipient for that request. The origin must be either of those."] # [doc = ""] # [doc = "The cancellation happens immediately. It is not possible to cancel the request if it is"] # [doc = "already accepted."] # [doc = ""] # [doc = "Total number of open requests (i.e. `HrmpOpenChannelRequestsList`) must be provided as"] # [doc = "witness data."] hrmp_cancel_open_request { channel_id : runtime_types :: polkadot_parachain_primitives :: primitives :: HrmpChannelId , open_requests : :: core :: primitive :: u32 , } , # [codec (index = 7)] # [doc = "Open a channel from a `sender` to a `recipient` `ParaId`. Although opened by governance,"] # [doc = "the `max_capacity` and `max_message_size` are still subject to the Relay Chain's"] # [doc = "configured limits."] # [doc = ""] # [doc = "Expected use is when one (and only one) of the `ParaId`s involved in the channel is"] # [doc = "governed by the system, e.g. a system parachain."] # [doc = ""] # [doc = "Origin must be the `ChannelManager`."] force_open_hrmp_channel { sender : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , recipient : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , max_capacity : :: core :: primitive :: u32 , max_message_size : :: core :: primitive :: u32 , } , # [codec (index = 8)] # [doc = "Establish an HRMP channel between two system chains. If the channel does not already"] # [doc = "exist, the transaction fees will be refunded to the caller. The system does not take"] # [doc = "deposits for channels between system chains, and automatically sets the message number"] # [doc = "and size limits to the maximum allowed by the network's configuration."] # [doc = ""] # [doc = "Arguments:"] # [doc = ""] # [doc = "- `sender`: A system chain, `ParaId`."] # [doc = "- `recipient`: A system chain, `ParaId`."] # [doc = ""] # [doc = "Any signed origin can call this function, but _both_ inputs MUST be system chains. If"] # [doc = "the channel does not exist yet, there is no fee."] establish_system_channel { sender : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , recipient : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , } , # [codec (index = 9)] # [doc = "Update the deposits held for an HRMP channel to the latest `Configuration`. Channels"] # [doc = "with system chains do not require a deposit."] # [doc = ""] # [doc = "Arguments:"] # [doc = ""] # [doc = "- `sender`: A chain, `ParaId`."] # [doc = "- `recipient`: A chain, `ParaId`."] # [doc = ""] # [doc = "Any signed origin can call this function."] poke_channel_deposits { sender : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , recipient : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , } , # [codec (index = 10)] # [doc = "Establish a bidirectional HRMP channel between a parachain and a system chain."] # [doc = ""] # [doc = "Arguments:"] # [doc = ""] # [doc = "- `target_system_chain`: A system chain, `ParaId`."] # [doc = ""] # [doc = "The origin needs to be the parachain origin."] establish_channel_with_system { target_system_chain : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , } , }
+                        # [codec (index = 0)] # [doc = "Initiate opening a channel from a parachain to a given recipient with given channel"] # [doc = "parameters."] # [doc = ""] # [doc = "- `proposed_max_capacity` - specifies how many messages can be in the channel at once."] # [doc = "- `proposed_max_message_size` - specifies the maximum size of the messages."] # [doc = ""] # [doc = "These numbers are a subject to the relay-chain configuration limits."] # [doc = ""] # [doc = "The channel can be opened only after the recipient confirms it and only on a session"] # [doc = "change."] # [doc = ""] # [doc = "If the deposit provider answers later, the request is recorded once it does. Until then,"] # [doc = "other deposit requests for the sender's side of the channel are refused."] hrmp_init_open_channel { recipient : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , proposed_max_capacity : :: core :: primitive :: u32 , proposed_max_message_size : :: core :: primitive :: u32 , } , # [codec (index = 1)] # [doc = "Accept a pending open channel request from the given sender."] # [doc = ""] # [doc = "The channel will be opened only on the next session boundary."] # [doc = ""] # [doc = "If the deposit provider answers later, the request is confirmed once it does. Until"] # [doc = "then, other deposit requests for the recipient's side of the channel are refused."] hrmp_accept_open_channel { sender : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , } , # [codec (index = 2)] # [doc = "Initiate unilateral closing of a channel. The origin must be either the sender or the"] # [doc = "recipient in the channel being closed."] # [doc = ""] # [doc = "The closure can only happen on a session change."] hrmp_close_channel { channel_id : runtime_types :: polkadot_parachain_primitives :: primitives :: HrmpChannelId , } , # [codec (index = 3)] # [doc = "This extrinsic triggers the cleanup of all the HRMP storage items that a para may have."] # [doc = "Normally this happens once per session, but this allows you to trigger the cleanup"] # [doc = "immediately for a specific parachain."] # [doc = ""] # [doc = "Number of inbound and outbound channels for `para` must be provided as witness data."] # [doc = ""] # [doc = "Origin must be the `ChannelManager`."] force_clean_hrmp { para : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , num_inbound : :: core :: primitive :: u32 , num_outbound : :: core :: primitive :: u32 , } , # [codec (index = 4)] # [doc = "Force process HRMP open channel requests."] # [doc = ""] # [doc = "If there are pending HRMP open channel requests, you can use this function to process"] # [doc = "all of those requests immediately."] # [doc = ""] # [doc = "Total number of opening channels must be provided as witness data."] # [doc = ""] # [doc = "Origin must be the `ChannelManager`."] force_process_hrmp_open { channels : :: core :: primitive :: u32 , } , # [codec (index = 5)] # [doc = "Force process HRMP close channel requests."] # [doc = ""] # [doc = "If there are pending HRMP close channel requests, you can use this function to process"] # [doc = "all of those requests immediately."] # [doc = ""] # [doc = "Total number of closing channels must be provided as witness data."] # [doc = ""] # [doc = "Origin must be the `ChannelManager`."] force_process_hrmp_close { channels : :: core :: primitive :: u32 , } , # [codec (index = 6)] # [doc = "This cancels a pending open channel request. It can be canceled by either of the sender"] # [doc = "or the recipient for that request. The origin must be either of those."] # [doc = ""] # [doc = "The cancellation happens immediately. It is not possible to cancel the request if it is"] # [doc = "already accepted."] # [doc = ""] # [doc = "Total number of open requests (i.e. `HrmpOpenChannelRequestsList`) must be provided as"] # [doc = "witness data."] hrmp_cancel_open_request { channel_id : runtime_types :: polkadot_parachain_primitives :: primitives :: HrmpChannelId , open_requests : :: core :: primitive :: u32 , } , # [codec (index = 7)] # [doc = "Open a channel from a `sender` to a `recipient` `ParaId`. Although opened by governance,"] # [doc = "the `max_capacity` and `max_message_size` are still subject to the Relay Chain's"] # [doc = "configured limits."] # [doc = ""] # [doc = "Expected use is when one (and only one) of the `ParaId`s involved in the channel is"] # [doc = "governed by the system, e.g. a system parachain."] # [doc = ""] # [doc = "Origin must be the `ChannelManager`."] # [doc = ""] # [doc = "If the deposit provider answers later, the request is recorded and confirmed once it"] # [doc = "does. Until then, other deposit requests for both sides of the channel are refused."] force_open_hrmp_channel { sender : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , recipient : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , max_capacity : :: core :: primitive :: u32 , max_message_size : :: core :: primitive :: u32 , } , # [codec (index = 8)] # [doc = "Establish an HRMP channel between two system chains. If the channel does not already"] # [doc = "exist, the transaction fees will be refunded to the caller. The system does not take"] # [doc = "deposits for channels between system chains, and automatically sets the message number"] # [doc = "and size limits to the maximum allowed by the network's configuration."] # [doc = ""] # [doc = "Arguments:"] # [doc = ""] # [doc = "- `sender`: A system chain, `ParaId`."] # [doc = "- `recipient`: A system chain, `ParaId`."] # [doc = ""] # [doc = "Any signed origin can call this function, but _both_ inputs MUST be system chains. If"] # [doc = "the channel does not exist yet, there is no fee."] establish_system_channel { sender : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , recipient : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , } , # [codec (index = 9)] # [doc = "Update the deposits held for an HRMP channel to the latest `Configuration`. Channels"] # [doc = "with system chains do not require a deposit."] # [doc = ""] # [doc = "Arguments:"] # [doc = ""] # [doc = "- `sender`: A chain, `ParaId`."] # [doc = "- `recipient`: A chain, `ParaId`."] # [doc = ""] # [doc = "Any signed origin can call this function."] # [doc = ""] # [doc = "If the deposit provider answers later, the deposits are recorded once it does. Until"] # [doc = "then, other deposit requests for both sides of the channel are refused."] poke_channel_deposits { sender : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , recipient : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , } , # [codec (index = 10)] # [doc = "Establish a bidirectional HRMP channel between a parachain and a system chain."] # [doc = ""] # [doc = "Arguments:"] # [doc = ""] # [doc = "- `target_system_chain`: A system chain, `ParaId`."] # [doc = ""] # [doc = "The origin needs to be the parachain origin."] establish_channel_with_system { target_system_chain : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , } , }
                     #[derive(
                         :: subxt :: ext :: scale_decode :: DecodeAsType,
                         :: subxt :: ext :: scale_encode :: EncodeAsType,
@@ -60640,6 +61365,19 @@ pub mod api {
                         #[codec(index = 19)]
                         #[doc = "The channel between these two chains cannot be authorized."]
                         ChannelCreationNotAuthorized,
+                        #[codec(index = 20)]
+                        #[doc = "The sender is not a valid para."]
+                        OpenHrmpChannelInvalidSender,
+                        #[codec(index = 21)]
+                        #[doc = "The recipient's deposit changed while it was being taken."]
+                        AcceptHrmpChannelDepositChanged,
+                        #[codec(index = 22)]
+                        #[doc = "The open channel request was canceled and made anew with other limits while the"]
+                        #[doc = "recipient's deposit was being taken."]
+                        AcceptHrmpChannelRequestChanged,
+                        #[codec(index = 23)]
+                        #[doc = "The channel's deposits changed while they were being updated."]
+                        ChannelDepositsChanged,
                     }
                     #[derive(
                         :: subxt :: ext :: scale_decode :: DecodeAsType,
@@ -60650,7 +61388,7 @@ pub mod api {
                     #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
                     #[doc = "The `Event` enum of this pallet"]
                     pub enum Event {
-                        # [codec (index = 0)] # [doc = "Open HRMP channel requested."] OpenChannelRequested { sender : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , recipient : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , proposed_max_capacity : :: core :: primitive :: u32 , proposed_max_message_size : :: core :: primitive :: u32 , } , # [codec (index = 1)] # [doc = "An HRMP channel request sent by the receiver was canceled by either party."] OpenChannelCanceled { by_parachain : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , channel_id : runtime_types :: polkadot_parachain_primitives :: primitives :: HrmpChannelId , } , # [codec (index = 2)] # [doc = "Open HRMP channel accepted."] OpenChannelAccepted { sender : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , recipient : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , } , # [codec (index = 3)] # [doc = "HRMP channel closed."] ChannelClosed { by_parachain : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , channel_id : runtime_types :: polkadot_parachain_primitives :: primitives :: HrmpChannelId , } , # [codec (index = 4)] # [doc = "An HRMP channel was opened via Root origin."] HrmpChannelForceOpened { sender : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , recipient : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , proposed_max_capacity : :: core :: primitive :: u32 , proposed_max_message_size : :: core :: primitive :: u32 , } , # [codec (index = 5)] # [doc = "An HRMP channel was opened with a system chain."] HrmpSystemChannelOpened { sender : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , recipient : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , proposed_max_capacity : :: core :: primitive :: u32 , proposed_max_message_size : :: core :: primitive :: u32 , } , # [codec (index = 6)] # [doc = "An HRMP channel's deposits were updated."] OpenChannelDepositsUpdated { sender : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , recipient : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , } , }
+                        # [codec (index = 0)] # [doc = "Open HRMP channel requested."] OpenChannelRequested { sender : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , recipient : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , proposed_max_capacity : :: core :: primitive :: u32 , proposed_max_message_size : :: core :: primitive :: u32 , } , # [codec (index = 1)] # [doc = "An HRMP channel request sent by the receiver was canceled by either party."] OpenChannelCanceled { by_parachain : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , channel_id : runtime_types :: polkadot_parachain_primitives :: primitives :: HrmpChannelId , } , # [codec (index = 2)] # [doc = "Open HRMP channel accepted."] OpenChannelAccepted { sender : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , recipient : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , } , # [codec (index = 3)] # [doc = "HRMP channel closed."] ChannelClosed { by_parachain : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , channel_id : runtime_types :: polkadot_parachain_primitives :: primitives :: HrmpChannelId , } , # [codec (index = 4)] # [doc = "An HRMP channel was opened via Root origin, once both deposits were taken."] HrmpChannelForceOpened { sender : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , recipient : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , proposed_max_capacity : :: core :: primitive :: u32 , proposed_max_message_size : :: core :: primitive :: u32 , } , # [codec (index = 5)] # [doc = "An HRMP channel was opened with a system chain."] HrmpSystemChannelOpened { sender : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , recipient : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , proposed_max_capacity : :: core :: primitive :: u32 , proposed_max_message_size : :: core :: primitive :: u32 , } , # [codec (index = 6)] # [doc = "An HRMP channel's deposits were updated."] OpenChannelDepositsUpdated { sender : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , recipient : runtime_types :: polkadot_parachain_primitives :: primitives :: Id , } , # [codec (index = 7)] # [doc = "The deposit provider refused a pending deposit change. Nothing was recorded."] DepositRefused { channel_id : runtime_types :: polkadot_parachain_primitives :: primitives :: HrmpChannelId , error : runtime_types :: polkadot_runtime_parachains :: hrmp :: deposits :: DepositError , } , # [codec (index = 8)] # [doc = "A pending deposit change came back after its checks stopped passing. The deposits it"] # [doc = "took were given back and nothing was recorded."] DepositReturned { channel_id : runtime_types :: polkadot_parachain_primitives :: primitives :: HrmpChannelId , error : runtime_types :: sp_runtime :: DispatchError , } , }
                 }
                 #[derive(
                     :: subxt :: ext :: scale_decode :: DecodeAsType,
@@ -61017,6 +61755,19 @@ pub mod api {
                         AccountCredited {
                             who: ::subxt::utils::AccountId32,
                             amount: ::core::primitive::u128,
+                        },
+                        #[codec(index = 3)]
+                        #[doc = "The order queue was unexpectedly full - this indicates a problem with the configuration"]
+                        #[doc = "of the on-demand pallet on the Coretime chain. `dropped` indicates how many orders were"]
+                        #[doc = "dropped because they couldn't be queued."]
+                        UnexpectedQueueFull { dropped: ::core::primitive::u32 },
+                        #[codec(index = 4)]
+                        #[doc = "A batch of on-demand orders from the broker chain has been queued."]
+                        BatchQueued {
+                            batch: ::subxt::alloc::vec::Vec<(
+                                runtime_types::polkadot_parachain_primitives::primitives::Id,
+                                ::core::primitive::u32,
+                            )>,
                         },
                     }
                 }
@@ -62120,6 +62871,14 @@ pub mod api {
                 #[codec(index = 255)]
                 Sudo(runtime_types::pallet_sudo::pallet::Event),
             }
+            #[derive(
+                :: subxt :: ext :: scale_decode :: DecodeAsType,
+                :: subxt :: ext :: scale_encode :: EncodeAsType,
+                Debug,
+            )]
+            #[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+            #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+            pub enum RuntimeFreezeReason {}
             #[derive(
                 :: subxt :: ext :: scale_decode :: DecodeAsType,
                 :: subxt :: ext :: scale_encode :: EncodeAsType,
@@ -63467,6 +64226,8 @@ pub mod api {
                     IndeterminateImplicit,
                     #[codec(index = 12)]
                     UnknownOrigin,
+                    #[codec(index = 13)]
+                    Module(runtime_types::sp_runtime::ModuleInvalidity),
                 }
                 #[derive(
                     :: subxt :: ext :: scale_decode :: DecodeAsType,
@@ -63601,6 +64362,17 @@ pub mod api {
             pub struct ModuleError {
                 pub index: ::core::primitive::u8,
                 pub error: [::core::primitive::u8; 4usize],
+            }
+            #[derive(
+                :: subxt :: ext :: scale_decode :: DecodeAsType,
+                :: subxt :: ext :: scale_encode :: EncodeAsType,
+                Debug,
+            )]
+            #[decode_as_type(crate_path = ":: subxt :: ext :: scale_decode")]
+            #[encode_as_type(crate_path = ":: subxt :: ext :: scale_encode")]
+            pub struct ModuleInvalidity {
+                pub index: ::core::primitive::u8,
+                pub error: ::core::primitive::u16,
             }
             #[derive(
                 :: subxt :: ext :: scale_decode :: DecodeAsType,
