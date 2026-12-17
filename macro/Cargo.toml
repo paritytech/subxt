@@ -24,7 +24,7 @@ proc-macro = true
 [dependencies]
 codec = { package = "parity-scale-codec", workspace = true }
 darling = { workspace = true }
-proc-macro-error2 = { workspace = true }
+proc-macro-error3 = { workspace = true }
 syn = { workspace = true }
 quote = { workspace = true }
 subxt-codegen = { workspace = true }
