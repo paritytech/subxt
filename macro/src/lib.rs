@@ -7,7 +7,7 @@
 use codec::Decode;
 use darling::{FromMeta, ast::NestedMeta};
 use proc_macro::TokenStream;
-use proc_macro_error2::{abort_call_site, proc_macro_error};
+use proc_macro_error3::{abort_call_site, proc_macro_error};
 use quote::ToTokens;
 use scale_typegen::typegen::{
     settings::substitutes::path_segments,

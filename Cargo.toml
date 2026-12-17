@@ -92,7 +92,7 @@ indoc = "2"
 jsonrpsee = { version = "0.26.1" }
 pretty_assertions = "1.4.1"
 primitive-types = { version = "0.13.1", default-features = false }
-proc-macro-error2 = "2.0.0"
+proc-macro-error3 = { version = "3.1.1", default-features = false, features = ["syn2-error"] }
 proc-macro2 = "1.0.86"
 quote = "1.0.37"
 regex = { version = "1.11.0", default-features = false }
