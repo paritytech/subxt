@@ -15,6 +15,7 @@ use crate::error::{BackendError, CombinedBackendError};
 use async_trait::async_trait;
 use futures::Stream;
 use futures::StreamExt;
+use futures::future::Either;
 use std::task::Poll;
 use subxt_rpcs::RpcClient;
 
@@ -170,14 +171,26 @@ impl<T: Config> CombinedBackendBuilder<T> {
         self,
         client: impl Into<RpcClient>,
     ) -> Result<CombinedBackend<T>, CombinedBackendError> {
-        let (backend, mut driver) = self.build(client).await?;
+        let (mut backend, mut driver) = self.build(client).await?;
+        let (shutdown_tx, mut shutdown_rx) = futures::channel::mpsc::unbounded();
+        if let Some(chainhead) = backend.chainhead.as_mut() {
+            chainhead.set_background_driver_shutdown(shutdown_tx);
+        }
 
         super::utils::spawn(async move {
-            // NOTE: we need to poll the driver until it's done i.e returns None
-            // to ensure that the backend is shutdown properly.
-            while let Some(res) = driver.next().await {
-                if let Err(err) = res {
-                    tracing::debug!(target: "subxt", "chainHead backend error={err}");
+            // Poll the driver until it finishes, or stop when the backend is dropped.
+            loop {
+                let next = driver.next();
+                let shutdown = shutdown_rx.next();
+                futures::pin_mut!(next);
+                futures::pin_mut!(shutdown);
+                match futures::future::select(next, shutdown).await {
+                    Either::Left((Some(res), _)) => {
+                        if let Err(err) = res {
+                            tracing::debug!(target: "subxt", "chainHead backend error={err}");
+                        }
+                    }
+                    Either::Left((None, _)) | Either::Right(_) => break,
                 }
             }
 
@@ -460,4 +473,146 @@ where
     }
 
     Err(err)
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::{OnlineClient, SubstrateConfig};
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::sync::{Arc, Mutex};
+    use std::time::Duration;
+    use subxt_rpcs::client::MockRpcClient;
+    use subxt_rpcs::client::mock_rpc_client::Json;
+
+    type FollowSender = tokio::sync::mpsc::UnboundedSender<Json<serde_json::Value>>;
+
+    fn mock_rpc() -> (
+        MockRpcClient,
+        Arc<AtomicUsize>,
+        Arc<Mutex<Vec<FollowSender>>>,
+    ) {
+        let follow_started = Arc::new(AtomicUsize::new(0));
+        let started = follow_started.clone();
+        let follow_senders: Arc<Mutex<Vec<FollowSender>>> = Arc::new(Mutex::new(Vec::new()));
+        let senders = follow_senders.clone();
+        let mock = MockRpcClient::builder()
+            .method_handler("rpc_methods", |_params| async {
+                Ok::<_, subxt_rpcs::Error>(Json(serde_json::json!({
+                    "methods": [
+                        "chainHead_v1_follow",
+                        "chainHead_v1_unpin",
+                        "chainSpec_v1_genesisHash",
+                    ]
+                })))
+            })
+            .method_handler("chainSpec_v1_genesisHash", |_params| async {
+                Ok::<_, subxt_rpcs::Error>(Json(serde_json::json!(
+                    "0x0000000000000000000000000000000000000000000000000000000000000000"
+                )))
+            })
+            .subscription_handler("chainHead_v1_follow", move |_params, _unsub| {
+                let started = started.clone();
+                let senders = senders.clone();
+                async move {
+                    started.fetch_add(1, Ordering::SeqCst);
+                    let (tx, rx) = tokio::sync::mpsc::unbounded_channel();
+                    senders.lock().unwrap().push(tx);
+                    Ok::<_, subxt_rpcs::Error>((rx, "sub-0"))
+                }
+            })
+            .build();
+        (mock, follow_started, follow_senders)
+    }
+
+    async fn wait_for_follow(follow_started: &AtomicUsize) {
+        tokio::time::timeout(Duration::from_secs(2), async {
+            while follow_started.load(Ordering::SeqCst) == 0 {
+                tokio::task::yield_now().await;
+            }
+        })
+        .await
+        .expect("background driver should subscribe to chainHead_v1_follow");
+    }
+
+    async fn wait_for_alive_tasks(metrics: &tokio::runtime::RuntimeMetrics, target: usize) -> bool {
+        tokio::time::timeout(Duration::from_secs(2), async {
+            while metrics.num_alive_tasks() != target {
+                tokio::time::sleep(Duration::from_millis(10)).await;
+            }
+        })
+        .await
+        .is_ok()
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn dropping_client_stops_background_driver() {
+        let metrics = tokio::runtime::Handle::current().metrics();
+        let baseline = metrics.num_alive_tasks();
+        let (mock, follow_started, follow_senders) = mock_rpc();
+        let client =
+            OnlineClient::<SubstrateConfig>::from_rpc_client(subxt_rpcs::RpcClient::new(mock))
+                .await
+                .unwrap();
+        wait_for_follow(&follow_started).await;
+        assert!(
+            metrics.num_alive_tasks() > baseline,
+            "driver task should be running"
+        );
+
+        drop(client);
+        assert!(
+            wait_for_alive_tasks(&metrics, baseline).await,
+            "background driver task should stop after all clients are dropped"
+        );
+        assert!(
+            follow_senders
+                .lock()
+                .unwrap()
+                .iter()
+                .all(|tx| tx.is_closed()),
+            "follow subscription should be dropped with the driver"
+        );
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn cloned_client_keeps_background_driver_alive() {
+        let metrics = tokio::runtime::Handle::current().metrics();
+        let baseline = metrics.num_alive_tasks();
+        let (mock, follow_started, follow_senders) = mock_rpc();
+        let client =
+            OnlineClient::<SubstrateConfig>::from_rpc_client(subxt_rpcs::RpcClient::new(mock))
+                .await
+                .unwrap();
+        let clone = client.clone();
+        wait_for_follow(&follow_started).await;
+
+        drop(client);
+        tokio::time::sleep(Duration::from_millis(100)).await;
+        assert!(
+            metrics.num_alive_tasks() > baseline,
+            "driver task should stay alive while a client clone remains"
+        );
+        assert!(
+            follow_senders
+                .lock()
+                .unwrap()
+                .iter()
+                .all(|tx| !tx.is_closed()),
+            "follow subscription should stay open while a client clone remains"
+        );
+
+        drop(clone);
+        assert!(
+            wait_for_alive_tasks(&metrics, baseline).await,
+            "background driver task should stop after the last client clone is dropped"
+        );
+        assert!(
+            follow_senders
+                .lock()
+                .unwrap()
+                .iter()
+                .all(|tx| tx.is_closed()),
+            "follow subscription should be dropped with the driver"
+        );
+    }
 }

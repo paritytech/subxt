@@ -135,6 +135,7 @@ impl<T: Config> ChainHeadBackendBuilder<T> {
             transaction_timeout_secs: self.transaction_timeout_secs,
             submit_transactions_ignoring_follow_events: self
                 .submit_transactions_ignoring_follow_events,
+            background_driver_shutdown: None,
         };
         let driver = ChainHeadBackendDriver {
             driver: follow_stream_driver,
@@ -150,14 +151,24 @@ impl<T: Config> ChainHeadBackendBuilder<T> {
     /// - On wasm targets, this will spawn the driver on `wasm-bindgen-futures`.
     #[cfg(feature = "runtime")]
     pub fn build_with_background_driver(self, client: impl Into<RpcClient>) -> ChainHeadBackend<T> {
-        let (backend, mut driver) = self.build(client);
+        let (mut backend, mut driver) = self.build(client);
+        let (shutdown_tx, mut shutdown_rx) = futures::channel::mpsc::unbounded();
+        backend.set_background_driver_shutdown(shutdown_tx);
 
         super::utils::spawn(async move {
-            // NOTE: we need to poll the driver until it's done i.e returns None
-            // to ensure that the backend is shutdown properly.
-            while let Some(res) = driver.next().await {
-                if let Err(err) = res {
-                    tracing::debug!(target: "subxt", "chainHead backend error={err}");
+            // Poll the driver until it finishes, or stop when the backend is dropped.
+            loop {
+                let next = driver.next();
+                let shutdown = shutdown_rx.next();
+                futures::pin_mut!(next);
+                futures::pin_mut!(shutdown);
+                match futures::future::select(next, shutdown).await {
+                    Either::Left((Some(res), _)) => {
+                        if let Err(err) = res {
+                            tracing::debug!(target: "subxt", "chainHead backend error={err}");
+                        }
+                    }
+                    Either::Left((None, _)) | Either::Right(_) => break,
                 }
             }
 
@@ -196,9 +207,18 @@ pub struct ChainHeadBackend<T: Config> {
     transaction_timeout_secs: usize,
     // Don't synchronise blocks with chainHead_follow when submitting txs:
     submit_transactions_ignoring_follow_events: bool,
+    // Dropping this sender stops the background driver task when one is running.
+    background_driver_shutdown: Option<futures::channel::mpsc::UnboundedSender<()>>,
 }
 
 impl<T: Config> ChainHeadBackend<T> {
+    pub(crate) fn set_background_driver_shutdown(
+        &mut self,
+        shutdown: futures::channel::mpsc::UnboundedSender<()>,
+    ) {
+        self.background_driver_shutdown = Some(shutdown);
+    }
+
     /// Configure and construct an [`ChainHeadBackend`] and the associated [`ChainHeadBackendDriver`].
     pub fn builder() -> ChainHeadBackendBuilder<T> {
         ChainHeadBackendBuilder::new()
